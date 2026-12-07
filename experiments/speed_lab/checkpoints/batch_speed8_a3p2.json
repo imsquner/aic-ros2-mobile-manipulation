@@ -1,0 +1,27 @@
+{
+  "8_1": {
+    "target": 8.0,
+    "acceptance": "FAIL",
+    "kind": "straight_chassis_only",
+    "peak_actual_mps": 6.644202015738838,
+    "sustained_seconds": 0.0,
+    "samples": 63,
+    "reason": "pose_guard",
+    "stopped": false,
+    "stop_distance": 5.548485290316719,
+    "end_x": 1.6519606292542095,
+    "sim_duration": 3.1999999999999886,
+    "wall_duration": 3.490456387999984,
+    "decel_bound": 5.0,
+    "emergency_physics_paused": true,
+    "max_height_m": 0.0007245671994081382,
+    "max_lateral_error_m": 1.1116361875055418,
+    "safety_envelope_pass": false,
+    "sample_source": "/get_entity_state response pose and Header.stamp",
+    "contacts": {
+      "messages": 3513,
+      "all_contacts": 88141,
+      "robot_non_ground_contacts": 0
+    }
+  }
+}

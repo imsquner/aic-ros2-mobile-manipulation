@@ -1,0 +1,62 @@
+{
+  "saved_at": "2026-10-25T18:00:43.187925",
+  "goal": {
+    "goal": {
+      "threadId": "01a1687d-f744-7e70-ba6f-5725c59ec9d0",
+      "objective": "在用户授权的桌面隔离试验副本中，保留原仓库、省赛材料、真实密钥、world2地图/点位/冻结矩阵及机器人物理模型，核验VM和实际被测版本后逐级探索实际8 m/s速度（Gazebo位移/仿真时间达到7.6 m/s持续至少1秒，连续3次加速并受控停车，无碰撞/失控）；保留碰撞监视与近场低速抓放，允许通行控制/加减速/预测及感知范围配套调整。以相同10组任务对照基线和候选档，选出完成数不低于基线、无碰撞或载货异常且耗时改善的比赛档。若8 m/s受场地或系统约束无法通过，查明并提交最高通过速度、可复现限制证据及失败边界；保存全部失败、日志、检查点、源码commit和回退方法，结束时清理本任务进程，不自动推送或覆盖提交包。不调用付费API，先用固定任务执行链对照。",
+      "status": "active",
+      "tokensUsed": 176132,
+      "timeUsedSeconds": 2715,
+      "createdAt": 1792911572,
+      "updatedAt": 1792914287
+    },
+    "authorization": "2026-10-25: create goal, autonomous problem solving, isolated desktop copy and testing; no original source/submission edits or key copies.",
+    "quota_automation_id": "speed8-quota-and-progress-guard",
+    "remote": "/home/ros/Desktop/AIC_SpeedLab",
+    "updated": "2026-10-25"
+  },
+  "goal_status": "active_not_cleared",
+  "authorized": "desktop experimental copy, speed/control trials only; no keys/API charges/frozen asset/physics changes",
+  "source_commit": "919bee50f3dffb539f9a3bdcebc0700fdf69e327",
+  "source_dirty": false,
+  "completed_case_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "pending_case_ids": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "interrupted_case_id": 6,
+  "interrupted_evidence": "logs/quota_interrupted_case6",
+  "hashes": {
+    "lab/protocol_v3.json": "cb6f3b923acfff6ed0965e65a7c93c0ac7b3f11c14d66a5c8058aa568f005af1",
+    "lab/protocol_v4_addendum.json": "0aa1b0cc0bfdfed7f16ec120cb78b2086b6496536fd4c9f687ac85972f062555",
+    "checkpoints/tasks_baseline_v2.json": "109f20514a30a602992400f62d96a54e25224b7476f539e6e3d83a03087d9749",
+    "checkpoints/tasks_candidate2_v2.json": "0e25ff611e688263f97857f4a505b1c59ff859b9ab4382eeaa58f452f65cf3bc",
+    "checkpoints/tasks_candidate16_v4.json": "6369e256a6ebda66f8347173ee9390b5d1bdbe98937b39766800152837915ba0",
+    "checkpoints/batch_damped6_world.json": "a7aff6af425ddfb32982b814f50d113bfa20ad8f6afcb55098ff03034437e6ed"
+  },
+  "processes": "cancel confirmed CANCELLED; All managed subsystems stopped; pgrep no task processes",
+  "quota": {
+    "bucket": "codex",
+    "usedPercent": 91,
+    "remainingPercent": 9,
+    "windowDurationMins": 300,
+    "reset_epoch": 1792927855,
+    "ordinaryUsageAllowed": true
+  },
+  "resume_target_epoch": 1792927915,
+  "resume_time_asia_shanghai": "2026-10-25 19:31:55",
+  "automation_id": "speed8-quota-and-progress-guard",
+  "resume_schedule": "suggested_create card only; not confirmed active; immediate anchored create rejected",
+  "completed": false,
+  "cancelled_by_user": false,
+  "next": "resume candidate16_v4 case6-9 after real quota recovery; keep completed0-5 and all failed trials; final selection/report/integrity/GUI checks pending"
+}

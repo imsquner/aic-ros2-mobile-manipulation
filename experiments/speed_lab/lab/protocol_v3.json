@@ -1,0 +1,302 @@
+{
+  "version": 3,
+  "scope": "speed comparison; near-field acceptance logic unchanged",
+  "cases": [
+    {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_0",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "red",
+          "count": 2,
+          "zone": "A"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "blue",
+          "count": 3,
+          "zone": "B"
+        }
+      ],
+      "calculation": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_1",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "blue",
+          "count": 2,
+          "zone": "B"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "red",
+          "count": 3,
+          "zone": "A"
+        }
+      ],
+      "calculation": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_2",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "red",
+          "count": 2,
+          "zone": "C"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "blue",
+          "count": 3,
+          "zone": "A"
+        }
+      ],
+      "calculation": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_3",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "blue",
+          "count": 2,
+          "zone": "A"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "red",
+          "count": 3,
+          "zone": "C"
+        }
+      ],
+      "calculation": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_4",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "red",
+          "count": 3,
+          "zone": "B"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "blue",
+          "count": 2,
+          "zone": "C"
+        }
+      ],
+      "calculation": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_5",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "blue",
+          "count": 3,
+          "zone": "C"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "red",
+          "count": 2,
+          "zone": "B"
+        }
+      ],
+      "calculation": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_6",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "red",
+          "count": 3,
+          "zone": "A"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "blue",
+          "count": 2,
+          "zone": "C"
+        }
+      ],
+      "calculation": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_7",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "blue",
+          "count": 3,
+          "zone": "B"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "red",
+          "count": 2,
+          "zone": "C"
+        }
+      ],
+      "calculation": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_8",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "red",
+          "count": 2,
+          "zone": "B"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "blue",
+          "count": 3,
+          "zone": "A"
+        }
+      ],
+      "calculation": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_9",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "blue",
+          "count": 2,
+          "zone": "C"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "red",
+          "count": 3,
+          "zone": "B"
+        }
+      ],
+      "calculation": {
+        "x": 2,
+        "y": 3
+      }
+    }
+  ],
+  "baseline": {
+    "AIC_SPEED_TIER": "1.2",
+    "drive_accel_ceiling": 1,
+    "smoother_max_v": 1.4,
+    "smoother_accel": 2.8,
+    "smoother_decel": 2.5
+  },
+  "candidate_proposed": {
+    "AIC_SPEED_TIER": "2.0",
+    "drive_accel_ceiling": 6,
+    "smoother_max_v": 2,
+    "smoother_accel": 3.2,
+    "smoother_decel": 3
+  },
+  "comparison": "10 case IDs per profile; preserve execution results, independent strict corner checks and direct contact counts separately. Candidate must not regress completion/strict placement, must show no forbidden contacts/cargo failures and lower median elapsed wall time. No official full-timing or API validation.",
+  "legacy": "baseline10 old contact-transport cohort is not pooled; reset failure retained. Native coverage and reset settling corrections apply identically to both new cohorts."
+}

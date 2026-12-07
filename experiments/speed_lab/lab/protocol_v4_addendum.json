@@ -1,0 +1,13 @@
+{
+  "created": "2026-10-25T17:33:57.351593",
+  "reason": "2.0 profile no median benefit and lower quality; 8m/s probes failed, 6m/s chassis repeated PASS. Retain every result.",
+  "candidate": {
+    "AIC_SPEED_TIER": "1.6",
+    "drive_accel_ceiling": 2,
+    "smoother_max_v": 1.6,
+    "smoother_accel": 2.6,
+    "smoother_decel": 2.5
+  },
+  "cases": "same frozen ten protocol_v3 cases",
+  "acceptance": "same v3 independent strict placement, contact and elapsed-time criteria; no pooling or discarding failures"
+}

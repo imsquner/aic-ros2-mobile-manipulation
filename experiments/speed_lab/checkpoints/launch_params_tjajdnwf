@@ -1,0 +1,10 @@
+/**:
+  ros__parameters:
+    node_names: !!python/tuple
+    - controller_server
+    - smoother_server
+    - planner_server
+    - behavior_server
+    - bt_navigator
+    - waypoint_follower
+    - velocity_smoother

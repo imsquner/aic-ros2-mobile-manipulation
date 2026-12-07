@@ -1,0 +1,10 @@
+{
+  "groups": 10,
+  "execution_pass_groups": 8,
+  "strict_cubes": 49,
+  "median_seconds": 170.33799751800007,
+  "contact_failed_cases": [
+    9,
+    10
+  ]
+}

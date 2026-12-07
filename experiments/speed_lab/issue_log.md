@@ -1,0 +1,21 @@
+# Issues
+
+OPEN: Windows and VM baselines diverge; choose current Windows source for isolated experiment. Original VM dirty frozen matrices must never be overwritten. Known prior strict-slot and launcher marker blockers need fresh reproduction, no blanket bypass.
+
+2026-10-25 RESOLVED export-only: git archive with core.autocrlf=true converted files to CRLF. points hash failed. Re-export all 288 inputs as raw Git blobs. No point value, frozen matrix or original file changed.
+
+2026-10-25 FAILED original3 chassis trial: lateral drift, pose guard then impact/bounce (truth spike >40m/s). REJECTED, not speed achievement. Cause: open-loop yaw drift and guard used map endpoint rather than live forward range; instrument revised to heading feedback and front-range stopping reserve. Use stamped Gazebo state service for pose/time, not cross-topic clock association. Low-speed tests repeated; earlier1.5/2 not final certified results.
+
+2026-10-25: 8m/s at accel4 FAILED due rapid yaw divergence near actual5m/s and subsequent physics instability. Raw impact/flying peaks explicitly rejected (not vehicle speed). No frozen/physical properties changed. Stack stopped to reset physics; attitude-triggered pause added. Attempting intermediate accel3.2 after full restart, preserving failed data. Gentle6 accel2 passed once, requires repeats and contacts before certification.
+
+2026-10-25 startup sampling attempt failed before READY: Nav2 controller configure response lost, lifecycle manager stalled and NavigateToPose was never created; no motion dispatched. All task stack processes stopped. Testing a fresh process-local ROS domain73 to separate stale DDS discovery; no system config or shared cache deletion. Previous separate startup sampling failure retained; threshold0.05m unchanged and window extended30s with RED/GREEN test.
+
+2026-10-25 baseline one-cube smoke: execution TASK_SUCCEEDED1/1, contact monitor31147 messages and zero forbidden contacts, but independent strict-corner placement0/1. Existing production explicitly accepts nearby0.35m and records nearby_only. Preserve this as pre-existing quality limitation; do not rewrite near-field placement protocol to improve speed results. Paired speed study reports execution and strict placement independently and requires neither to regress. Strict acceptance remains FAIL; exit-policy for speed batch explicitly execution-gate. This does not certify full competition scoring.
+
+2026-10-25 baseline10 legacy cohort halted: case0 TASK_SUCCEEDED5/5 and all5 strict inside, elapsed158.24s, but transport contacts had0 messages so no collision certification; case1 RESET_FAILED(localization verification). Neither excluded from evidence. New instrumented cohort will use direct world ContactManager details and bounded post-teleport localization settling with original error gates; RED/GREEN tests passed. These are observability/restart corrections, not changes to near-field placement policy. Re-run paired baseline/candidate on identical corrected code, never pool old runs.
+
+2026-10-25 baseline_v2 case3 did not start: one-shot reset published before DDS reader discovery, no RESETTING event in production log. Classified infrastructure-invalid, raw result/log/events archived at logs/invalid_reset_ack_case3. Added discovery handshake to reset/start/plan/cancel with RED/GREEN tests. First three completed five-item runs remain valid; robot source/protocol unchanged. Resume case3 once; all failures retained.
+
+2026-10-25 unresolved: no faster safe competition profile certified. Baseline also has wall/resource contact failures; independent strict-placement checks reveal nearby acceptance weakness. Need finish candidate16 case6-9, assess options without changing frozen points/maps, final GUI readiness, evidence/record commits, rollback guide and final report. Goal must remain active. Quota remaining9%; precise resume activation unavailable without user accepting suggested card.
+
+2026-10-25 22:38: VM currently unreachable; task continuation case6-9 results cannot be read. No VMware VM process detected on host. Cause of VM shutdown/connection loss unknown; do not report current run active. Preserve all checkpoints and inspect remote authoritative results when connected.

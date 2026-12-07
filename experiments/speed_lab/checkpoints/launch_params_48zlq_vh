@@ -1,0 +1,358 @@
+/**:
+  ros__parameters:
+    chomp.enable_failure_recovery: true
+    chomp.jiggle_fraction: 0.05
+    chomp.planning_plugin: chomp_interface/CHOMPPlanner
+    chomp.request_adapters: default_planner_request_adapters/AddTimeOptimalParameterization
+      default_planner_request_adapters/ResolveConstraintFrames default_planner_request_adapters/FixWorkspaceBounds
+      default_planner_request_adapters/FixStartStateBounds default_planner_request_adapters/FixStartStateCollision
+      default_planner_request_adapters/FixStartStatePathConstraints
+    chomp.ridge_factor: 0.01
+    chomp.start_state_max_bounds_error: 0.1
+    default_planning_pipeline: ompl
+    moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+    moveit_manage_controllers: true
+    moveit_simple_controller_manager.arm_controller.action_ns: follow_joint_trajectory
+    moveit_simple_controller_manager.arm_controller.joints: !!python/tuple
+    - joint1
+    - joint2
+    - joint3
+    - joint4
+    - joint5
+    - joint6
+    moveit_simple_controller_manager.arm_controller.type: FollowJointTrajectory
+    moveit_simple_controller_manager.controller_names: !!python/tuple
+    - arm_controller
+    - gripper_controller
+    moveit_simple_controller_manager.gripper_controller.action_ns: follow_joint_trajectory
+    moveit_simple_controller_manager.gripper_controller.joints: !!python/tuple
+    - finger_joint1
+    moveit_simple_controller_manager.gripper_controller.type: FollowJointTrajectory
+    ompl.jiggle_fraction: 0.05
+    ompl.planner_configs.AnytimePathShortening.hybridize: 1
+    ompl.planner_configs.AnytimePathShortening.max_hybrid_paths: 24
+    ompl.planner_configs.AnytimePathShortening.num_planners: 4
+    ompl.planner_configs.AnytimePathShortening.planners: ''
+    ompl.planner_configs.AnytimePathShortening.shortcut: 1
+    ompl.planner_configs.AnytimePathShortening.type: geometric::AnytimePathShortening
+    ompl.planner_configs.BFMT.balanced: 0
+    ompl.planner_configs.BFMT.cache_cc: 1
+    ompl.planner_configs.BFMT.extended_fmt: 1
+    ompl.planner_configs.BFMT.heuristics: 1
+    ompl.planner_configs.BFMT.nearest_k: 1
+    ompl.planner_configs.BFMT.num_samples: 1000
+    ompl.planner_configs.BFMT.optimality: 1
+    ompl.planner_configs.BFMT.radius_multiplier: 1.0
+    ompl.planner_configs.BFMT.type: geometric::BFMT
+    ompl.planner_configs.BKPIECE.border_fraction: 0.9
+    ompl.planner_configs.BKPIECE.failed_expansion_score_factor: 0.5
+    ompl.planner_configs.BKPIECE.min_valid_path_fraction: 0.5
+    ompl.planner_configs.BKPIECE.range: 0.0
+    ompl.planner_configs.BKPIECE.type: geometric::BKPIECE
+    ompl.planner_configs.BiEST.range: 0.0
+    ompl.planner_configs.BiEST.type: geometric::BiEST
+    ompl.planner_configs.BiTRRT.cost_threshold: 1e300
+    ompl.planner_configs.BiTRRT.frountier_node_ratio: 0.1
+    ompl.planner_configs.BiTRRT.frountier_threshold: 0.0
+    ompl.planner_configs.BiTRRT.init_temperature: 100
+    ompl.planner_configs.BiTRRT.range: 0.0
+    ompl.planner_configs.BiTRRT.temp_change_factor: 0.1
+    ompl.planner_configs.BiTRRT.type: geometric::BiTRRT
+    ompl.planner_configs.EST.goal_bias: 0.05
+    ompl.planner_configs.EST.range: 0.0
+    ompl.planner_configs.EST.type: geometric::EST
+    ompl.planner_configs.FMT.cache_cc: 1
+    ompl.planner_configs.FMT.extended_fmt: 1
+    ompl.planner_configs.FMT.heuristics: 0
+    ompl.planner_configs.FMT.nearest_k: 1
+    ompl.planner_configs.FMT.num_samples: 1000
+    ompl.planner_configs.FMT.radius_multiplier: 1.1
+    ompl.planner_configs.FMT.type: geometric::FMT
+    ompl.planner_configs.KPIECE.border_fraction: 0.9
+    ompl.planner_configs.KPIECE.failed_expansion_score_factor: 0.5
+    ompl.planner_configs.KPIECE.goal_bias: 0.05
+    ompl.planner_configs.KPIECE.min_valid_path_fraction: 0.5
+    ompl.planner_configs.KPIECE.range: 0.0
+    ompl.planner_configs.KPIECE.type: geometric::KPIECE
+    ompl.planner_configs.LBKPIECE.border_fraction: 0.9
+    ompl.planner_configs.LBKPIECE.min_valid_path_fraction: 0.5
+    ompl.planner_configs.LBKPIECE.range: 0.0
+    ompl.planner_configs.LBKPIECE.type: geometric::LBKPIECE
+    ompl.planner_configs.LBTRRT.epsilon: 0.4
+    ompl.planner_configs.LBTRRT.goal_bias: 0.05
+    ompl.planner_configs.LBTRRT.range: 0.0
+    ompl.planner_configs.LBTRRT.type: geometric::LBTRRT
+    ompl.planner_configs.LazyPRM.range: 0.0
+    ompl.planner_configs.LazyPRM.type: geometric::LazyPRM
+    ompl.planner_configs.LazyPRMstar.type: geometric::LazyPRMstar
+    ompl.planner_configs.PDST.type: geometric::PDST
+    ompl.planner_configs.PRM.max_nearest_neighbors: 10
+    ompl.planner_configs.PRM.type: geometric::PRM
+    ompl.planner_configs.PRMstar.type: geometric::PRMstar
+    ompl.planner_configs.ProjEST.goal_bias: 0.05
+    ompl.planner_configs.ProjEST.range: 0.0
+    ompl.planner_configs.ProjEST.type: geometric::ProjEST
+    ompl.planner_configs.RRT.goal_bias: 0.05
+    ompl.planner_configs.RRT.range: 0.0
+    ompl.planner_configs.RRT.type: geometric::RRT
+    ompl.planner_configs.RRTConnect.range: 0.0
+    ompl.planner_configs.RRTConnect.type: geometric::RRTConnect
+    ompl.planner_configs.RRTstar.delay_collision_checking: 1
+    ompl.planner_configs.RRTstar.goal_bias: 0.05
+    ompl.planner_configs.RRTstar.range: 0.0
+    ompl.planner_configs.RRTstar.type: geometric::RRTstar
+    ompl.planner_configs.SBL.range: 0.0
+    ompl.planner_configs.SBL.type: geometric::SBL
+    ompl.planner_configs.SPARS.dense_delta_fraction: 0.001
+    ompl.planner_configs.SPARS.max_failures: 1000
+    ompl.planner_configs.SPARS.sparse_delta_fraction: 0.25
+    ompl.planner_configs.SPARS.stretch_factor: 3.0
+    ompl.planner_configs.SPARS.type: geometric::SPARS
+    ompl.planner_configs.SPARStwo.dense_delta_fraction: 0.001
+    ompl.planner_configs.SPARStwo.max_failures: 5000
+    ompl.planner_configs.SPARStwo.sparse_delta_fraction: 0.25
+    ompl.planner_configs.SPARStwo.stretch_factor: 3.0
+    ompl.planner_configs.SPARStwo.type: geometric::SPARStwo
+    ompl.planner_configs.STRIDE.degree: 16
+    ompl.planner_configs.STRIDE.estimated_dimension: 0.0
+    ompl.planner_configs.STRIDE.goal_bias: 0.05
+    ompl.planner_configs.STRIDE.max_degree: 18
+    ompl.planner_configs.STRIDE.max_pts_per_leaf: 6
+    ompl.planner_configs.STRIDE.min_degree: 12
+    ompl.planner_configs.STRIDE.min_valid_path_fraction: 0.2
+    ompl.planner_configs.STRIDE.range: 0.0
+    ompl.planner_configs.STRIDE.type: geometric::STRIDE
+    ompl.planner_configs.STRIDE.use_projected_distance: 0
+    ompl.planner_configs.TRRT.frountierNodeRatio: 0.1
+    ompl.planner_configs.TRRT.frountier_threshold: 0.0
+    ompl.planner_configs.TRRT.goal_bias: 0.05
+    ompl.planner_configs.TRRT.init_temperature: 10e-6
+    ompl.planner_configs.TRRT.k_constant: 0.0
+    ompl.planner_configs.TRRT.max_states_failed: 10
+    ompl.planner_configs.TRRT.min_temperature: 10e-10
+    ompl.planner_configs.TRRT.range: 0.0
+    ompl.planner_configs.TRRT.temp_change_factor: 2.0
+    ompl.planner_configs.TRRT.type: geometric::TRRT
+    ompl.planning_plugin: ompl_interface/OMPLPlanner
+    ompl.request_adapters: default_planner_request_adapters/AddTimeOptimalParameterization
+      default_planner_request_adapters/ResolveConstraintFrames default_planner_request_adapters/FixWorkspaceBounds
+      default_planner_request_adapters/FixStartStateBounds default_planner_request_adapters/FixStartStateCollision
+      default_planner_request_adapters/FixStartStatePathConstraints
+    ompl.start_state_max_bounds_error: 0.1
+    pilz_industrial_motion_planner.capabilities: pilz_industrial_motion_planner/MoveGroupSequenceAction
+      pilz_industrial_motion_planner/MoveGroupSequenceService
+    pilz_industrial_motion_planner.default_planner_config: PTP
+    pilz_industrial_motion_planner.planning_plugin: pilz_industrial_motion_planner/CommandPlanner
+    pilz_industrial_motion_planner.request_adapters: ''
+    planning_pipelines: !!python/tuple
+    - ompl
+    - chomp
+    - pilz_industrial_motion_planner
+    publish_geometry_updates: true
+    publish_planning_scene: true
+    publish_robot_description: false
+    publish_robot_description_semantic: false
+    publish_state_updates: true
+    publish_transforms_updates: true
+    robot_description: "<?xml version=\"1.0\" ?><!-- ===================================================================================\
+      \ --><!-- |    This document was autogenerated by xacro from /home/ros/Desktop/AIC_SpeedLab/install/mybot/share/mybot/config/six_arm.urdf.xacro\
+      \ | --><!-- |    EDITING THIS FILE BY HAND IS NOT RECOMMENDED              \
+      \                   | --><!-- ===================================================================================\
+      \ --><robot name=\"six_arm\"><!-- \u5B9A\u4E49\u4E00\u4E9B\u989C\u8272 --><material\
+      \ name=\"Blue\"><color rgba=\"0 0 0.8 1\"/></material><material name=\"Black\"\
+      ><color rgba=\"0 0 0 0.85\"/></material><material name=\"White\"><color rgba=\"\
+      1 1 1 1\"/></material><!-- \u5E95\u5EA7 --><link name=\"arm_base_link\"><visual><origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0\"/><geometry><box size=\"0.1 0.1 0.04\"/></geometry><material\
+      \ name=\"White\"/></visual><collision><geometry><box size=\"0.1 0.1 0.04\"/></geometry></collision><inertial><mass\
+      \ value=\"1\"/><inertia ixx=\"0.0001\" ixy=\"0\" ixz=\"0\" iyy=\"0.0001\" iyz=\"\
+      0\" izz=\"0.0001\"/></inertial></link><!-- joint1 --><joint name=\"joint1\"\
+      \ type=\"revolute\"><parent link=\"arm_base_link\"/><child link=\"link1\"/><origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0.07\"/><axis xyz=\"0 0 1\"/><limit effort=\"300\"\
+      \ lower=\"-3.14\" upper=\"3.14\" velocity=\"1.0\"/><joint_properties damping=\"\
+      50\" friction=\"1\"/></joint><!-- link1 --><link name=\"link1\"><visual><geometry><cylinder\
+      \ length=\"0.1\" radius=\"0.03\"/></geometry><material name=\"Blue\"/></visual><collision><geometry><cylinder\
+      \ length=\"0.1\" radius=\"0.03\"/></geometry></collision><inertial><mass value=\"\
+      0.1\"/><inertia ixx=\"0.0001\" ixy=\"0\" ixz=\"0\" iyy=\"0.0001\" iyz=\"0\"\
+      \ izz=\"0.0001\"/></inertial></link><!-- link2 --><link name=\"link2\"><visual><origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0.07\"/><geometry><cylinder length=\"0.14\" radius=\"\
+      0.03\"/></geometry><material name=\"White\"/></visual><collision><origin rpy=\"\
+      0 0 0\" xyz=\"0 0 0.07\"/><geometry><cylinder length=\"0.14\" radius=\"0.03\"\
+      /></geometry></collision><inertial><mass value=\"0.1\"/><inertia ixx=\"0.0001\"\
+      \ ixy=\"0\" ixz=\"0\" iyy=\"0.0001\" iyz=\"0\" izz=\"0.0001\"/></inertial></link><!--\
+      \ joint2 --><joint name=\"joint2\" type=\"revolute\"><parent link=\"link1\"\
+      /><child link=\"link2\"/><origin rpy=\"0 0 0\" xyz=\"0 0 0.05\"/><axis xyz=\"\
+      0 1 0\"/><limit effort=\"300\" lower=\"-2.35\" upper=\"2.35\" velocity=\"1.0\"\
+      /><joint_properties damping=\"50\" friction=\"1\"/></joint><!-- link3 --><link\
+      \ name=\"link3\"><visual><origin rpy=\"0 0 0\" xyz=\"0 0 0.11\"/><geometry><cylinder\
+      \ length=\"0.22\" radius=\"0.03\"/></geometry><material name=\"Blue\"/></visual><collision><origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0.11\"/><geometry><cylinder length=\"0.22\" radius=\"\
+      0.03\"/></geometry></collision><inertial><mass value=\"0.1\"/><inertia ixx=\"\
+      0.0001\" ixy=\"0\" ixz=\"0\" iyy=\"0.0001\" iyz=\"0\" izz=\"0.0001\"/></inertial></link><!--\
+      \ joint3 --><joint name=\"joint3\" type=\"revolute\"><parent link=\"link2\"\
+      /><child link=\"link3\"/><origin rpy=\"0 0 0\" xyz=\"0 0 0.14\"/><axis xyz=\"\
+      0 1 0\"/><limit effort=\"300\" lower=\"-2.62\" upper=\"2.62\" velocity=\"1.0\"\
+      /><joint_properties damping=\"50\" friction=\"1\"/></joint><!-- link4 --><link\
+      \ name=\"link4\"><visual><origin rpy=\"0 0 0\" xyz=\"0 0 0.03\"/><geometry><cylinder\
+      \ length=\"0.06\" radius=\"0.025\"/></geometry><material name=\"Black\"/></visual><collision><origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0.03\"/><geometry><cylinder length=\"0.06\" radius=\"\
+      0.025\"/></geometry></collision><inertial><mass value=\"0.1\"/><inertia ixx=\"\
+      0.0001\" ixy=\"0\" ixz=\"0\" iyy=\"0.0001\" iyz=\"0\" izz=\"0.0001\"/></inertial></link><!--\
+      \ joint4 --><joint name=\"joint4\" type=\"revolute\"><parent link=\"link3\"\
+      /><child link=\"link4\"/><origin rpy=\"0 0 0\" xyz=\"0 0 0.22\"/><axis xyz=\"\
+      0 0 1\"/><limit effort=\"300\" lower=\"-3.14\" upper=\"3.14\" velocity=\"1.0\"\
+      /><joint_properties damping=\"50\" friction=\"1\"/></joint><!-- link5 --><link\
+      \ name=\"link5\"><visual><origin rpy=\"0 0 0\" xyz=\"0 0 0.03\"/><geometry><cylinder\
+      \ length=\"0.06\" radius=\"0.03\"/></geometry><material name=\"White\"/></visual><collision><origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0.03\"/><geometry><cylinder length=\"0.06\" radius=\"\
+      0.03\"/></geometry></collision><inertial><mass value=\"0.1\"/><inertia ixx=\"\
+      0.0001\" ixy=\"0\" ixz=\"0\" iyy=\"0.0001\" iyz=\"0\" izz=\"0.0001\"/></inertial></link><!--\
+      \ joint5 --><joint name=\"joint5\" type=\"revolute\"><parent link=\"link4\"\
+      /><child link=\"link5\"/><origin rpy=\"0 0 0\" xyz=\"0 0 0.06\"/><axis xyz=\"\
+      0 -1 0\"/><limit effort=\"300\" lower=\"-2.35\" upper=\"2.35\" velocity=\"1.0\"\
+      /><joint_properties damping=\"50\" friction=\"1\"/></joint><!-- link6 --><link\
+      \ name=\"link6\"><visual><origin rpy=\"0 0 0\" xyz=\"0 0 0.01\"/><geometry><cylinder\
+      \ length=\"0.02\" radius=\"0.05\"/></geometry><material name=\"Blue\"/></visual><collision><origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0.01\"/><geometry><cylinder length=\"0.02\" radius=\"\
+      0.05\"/></geometry></collision><inertial><mass value=\"0.1\"/><inertia ixx=\"\
+      0.0001\" ixy=\"0\" ixz=\"0\" iyy=\"0.0001\" iyz=\"0\" izz=\"0.0001\"/></inertial></link><!--\
+      \ joint6 --><joint name=\"joint6\" type=\"revolute\"><parent link=\"link5\"\
+      /><child link=\"link6\"/><origin rpy=\"0 0 0\" xyz=\"0 0 0.06\"/><axis xyz=\"\
+      0 0 1\"/><limit effort=\"300\" lower=\"-3.14\" upper=\"3.14\" velocity=\"1.0\"\
+      /><joint_properties damping=\"50\" friction=\"1\"/></joint><link name=\"gripper_finger_link1\"\
+      ><visual><geometry><box size=\"0.08 0.01 0.02\"/></geometry><material name=\"\
+      White\"/></visual><collision><geometry><box size=\"0.08 0.01 0.02\"/></geometry></collision><inertial><mass\
+      \ value=\"0.01\"/><inertia ixx=\"0.0001\" ixy=\"0\" ixz=\"0\" iyy=\"0.0001\"\
+      \ iyz=\"0\" izz=\"0.0001\"/></inertial></link><link name=\"gripper_finger_link2\"\
+      ><visual><geometry><box size=\"0.08 0.01 0.02\"/></geometry><material name=\"\
+      White\"/></visual><collision><geometry><box size=\"0.08 0.01 0.02\"/></geometry></collision><inertial><mass\
+      \ value=\"0.01\"/><inertia ixx=\"0.0001\" ixy=\"0\" ixz=\"0\" iyy=\"0.0001\"\
+      \ iyz=\"0\" izz=\"0.0001\"/></inertial></link><joint name=\"finger_joint1\"\
+      \ type=\"prismatic\"><parent link=\"link6\"/><child link=\"gripper_finger_link1\"\
+      /><origin rpy=\"0 1.5707963 0\" xyz=\"0 -0.037500000000000006 0.042\"/><axis\
+      \ xyz=\"0 1 0\"/><limit effort=\"100\" lower=\"0\" upper=\"0.060000000000000005\"\
+      \ velocity=\"1.0\"/><dynamics damping=\"50\" friction=\"1\"/></joint><joint\
+      \ name=\"finger_joint2\" type=\"fixed\"><parent link=\"link6\"/><child link=\"\
+      gripper_finger_link2\"/><origin rpy=\"0 1.5707963 0\" xyz=\"0 0.037500000000000006\
+      \ 0.042\"/></joint><!-- Grasping frame --><link name=\"grasping_frame\"/><joint\
+      \ name=\"grasping_frame_joint\" type=\"fixed\"><parent link=\"link6\"/><child\
+      \ link=\"grasping_frame\"/><origin rpy=\"0 0 0\" xyz=\"0 0 0\"/></joint><!--\
+      \ Center of the usable space between the gripper fingers. --><link name=\"grasp_center_frame\"\
+      /><joint name=\"grasp_center_frame_joint\" type=\"fixed\"><parent link=\"grasping_frame\"\
+      /><child link=\"grasp_center_frame\"/><origin rpy=\"0 0 0\" xyz=\"0 0 0.060\"\
+      /></joint><!-- <xacro:property name=\"initial_positions\"\n    value=\"${load_yaml(initial_positions_file)['initial_positions']}\"\
+      /> --><ros2_control name=\"FakeSystem\" type=\"system\"><hardware><!-- By default,\
+      \ set up controllers for simulation. This won't work on real hardware --><plugin>mock_components/GenericSystem</plugin></hardware><joint\
+      \ name=\"joint1\"><command_interface name=\"position\"/><state_interface name=\"\
+      position\"><param name=\"initial_value\">0</param></state_interface><state_interface\
+      \ name=\"velocity\"/></joint><joint name=\"joint2\"><command_interface name=\"\
+      position\"/><state_interface name=\"position\"><param name=\"initial_value\"\
+      >0</param></state_interface><state_interface name=\"velocity\"/></joint><joint\
+      \ name=\"joint3\"><command_interface name=\"position\"/><state_interface name=\"\
+      position\"><param name=\"initial_value\">0</param></state_interface><state_interface\
+      \ name=\"velocity\"/></joint><joint name=\"joint4\"><command_interface name=\"\
+      position\"/><state_interface name=\"position\"><param name=\"initial_value\"\
+      >0</param></state_interface><state_interface name=\"velocity\"/></joint><joint\
+      \ name=\"joint5\"><command_interface name=\"position\"/><state_interface name=\"\
+      position\"><param name=\"initial_value\">0</param></state_interface><state_interface\
+      \ name=\"velocity\"/></joint><joint name=\"joint6\"><command_interface name=\"\
+      position\"/><state_interface name=\"position\"><param name=\"initial_value\"\
+      >0</param></state_interface><state_interface name=\"velocity\"/></joint><joint\
+      \ name=\"finger_joint1\"><command_interface name=\"position\"/><state_interface\
+      \ name=\"position\"><param name=\"initial_value\">0</param></state_interface><state_interface\
+      \ name=\"velocity\"/></joint></ros2_control></robot>"
+    robot_description_kinematics.arm.kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+    robot_description_kinematics.arm.kinematics_solver_search_resolution: 0.005
+    robot_description_kinematics.arm.kinematics_solver_timeout: 0.005
+    robot_description_planning.cartesian_limits.max_rot_vel: 1.57
+    robot_description_planning.cartesian_limits.max_trans_acc: 2.25
+    robot_description_planning.cartesian_limits.max_trans_dec: -5.0
+    robot_description_planning.cartesian_limits.max_trans_vel: 1.0
+    robot_description_planning.default_acceleration_scaling_factor: 0.1
+    robot_description_planning.default_velocity_scaling_factor: 0.1
+    robot_description_planning.joint_limits.finger_joint1.has_acceleration_limits: false
+    robot_description_planning.joint_limits.finger_joint1.has_velocity_limits: true
+    robot_description_planning.joint_limits.finger_joint1.max_acceleration: 0
+    robot_description_planning.joint_limits.finger_joint1.max_velocity: 1.0
+    robot_description_planning.joint_limits.joint1.has_acceleration_limits: false
+    robot_description_planning.joint_limits.joint1.has_velocity_limits: true
+    robot_description_planning.joint_limits.joint1.max_acceleration: 0
+    robot_description_planning.joint_limits.joint1.max_velocity: 1.0
+    robot_description_planning.joint_limits.joint2.has_acceleration_limits: false
+    robot_description_planning.joint_limits.joint2.has_velocity_limits: true
+    robot_description_planning.joint_limits.joint2.max_acceleration: 0
+    robot_description_planning.joint_limits.joint2.max_velocity: 1.0
+    robot_description_planning.joint_limits.joint3.has_acceleration_limits: false
+    robot_description_planning.joint_limits.joint3.has_velocity_limits: true
+    robot_description_planning.joint_limits.joint3.max_acceleration: 0
+    robot_description_planning.joint_limits.joint3.max_velocity: 1.0
+    robot_description_planning.joint_limits.joint4.has_acceleration_limits: false
+    robot_description_planning.joint_limits.joint4.has_velocity_limits: true
+    robot_description_planning.joint_limits.joint4.max_acceleration: 0
+    robot_description_planning.joint_limits.joint4.max_velocity: 1.0
+    robot_description_planning.joint_limits.joint5.has_acceleration_limits: false
+    robot_description_planning.joint_limits.joint5.has_velocity_limits: true
+    robot_description_planning.joint_limits.joint5.max_acceleration: 0
+    robot_description_planning.joint_limits.joint5.max_velocity: 1.0
+    robot_description_planning.joint_limits.joint6.has_acceleration_limits: false
+    robot_description_planning.joint_limits.joint6.has_velocity_limits: true
+    robot_description_planning.joint_limits.joint6.max_acceleration: 0
+    robot_description_planning.joint_limits.joint6.max_velocity: 1.0
+    robot_description_semantic: "<?xml version=\"1.0\" ?><!-- ===================================================================================\
+      \ --><!-- |    This document was autogenerated by xacro from /home/ros/Desktop/AIC_SpeedLab/install/mybot/share/mybot/config/six_arm.srdf\
+      \ | --><!-- |    EDITING THIS FILE BY HAND IS NOT RECOMMENDED              \
+      \                   | --><!-- ===================================================================================\
+      \ --><!--This does not replace URDF, and is not an extension of URDF.\n    This\
+      \ is a format for representing semantic information about the robot structure.\n\
+      \    A URDF file must exist for this robot as well, where the joints and the\
+      \ links that are referenced are defined\n--><robot name=\"six_arm\"><!--GROUPS:\
+      \ Representation of a set of joints and links. This can be useful for specifying\
+      \ DOF to plan for, defining arms, end effectors, etc--><!--LINKS: When a link\
+      \ is specified, the parent joint of that link (if it exists) is automatically\
+      \ included--><!--JOINTS: When a joint is specified, the child link of that joint\
+      \ (which will always exist) is automatically included--><!--CHAINS: When a chain\
+      \ is specified, all the links along the chain (including endpoints) are included\
+      \ in the group. Additionally, all the joints that are parents to included links\
+      \ are also included. This means that joints along the chain and the parent joint\
+      \ of the base link are included in the group--><!--SUBGROUPS: Groups can also\
+      \ be formed by referencing to already defined group names--><group name=\"arm\"\
+      ><chain base_link=\"arm_base_link\" tip_link=\"grasp_center_frame\"/></group><group\
+      \ name=\"gripper\"><link name=\"gripper_finger_link1\"/><link name=\"gripper_finger_link2\"\
+      /><joint name=\"finger_joint1\"/><joint name=\"finger_joint2\"/></group><!--GROUP\
+      \ STATES: Purpose: Define a named state for a particular group, in terms of\
+      \ joint values. This is useful to define states like 'folded arms'--><group_state\
+      \ group=\"arm\" name=\"zero\"><joint name=\"joint1\" value=\"0\"/><joint name=\"\
+      joint2\" value=\"0\"/><joint name=\"joint3\" value=\"0\"/><joint name=\"joint4\"\
+      \ value=\"0\"/><joint name=\"joint5\" value=\"0\"/><joint name=\"joint6\" value=\"\
+      0\"/></group_state><group_state group=\"arm\" name=\"home\"><joint name=\"joint1\"\
+      \ value=\"0\"/><joint name=\"joint2\" value=\"0.6102\"/><joint name=\"joint3\"\
+      \ value=\"1.2593\"/><joint name=\"joint4\" value=\"0\"/><joint name=\"joint5\"\
+      \ value=\"-1.4931\"/><joint name=\"joint6\" value=\"0\"/></group_state><group_state\
+      \ group=\"gripper\" name=\"on\"><joint name=\"finger_joint1\" value=\"0\"/></group_state><group_state\
+      \ group=\"gripper\" name=\"off\"><joint name=\"finger_joint1\" value=\"0.04\"\
+      /></group_state><!--END EFFECTOR: Purpose: Represent information about an end\
+      \ effector.--><end_effector group=\"gripper\" name=\"gripper\" parent_link=\"\
+      grasp_center_frame\"/><!--VIRTUAL JOINT: Purpose: this element defines a virtual\
+      \ joint between a robot link and an external frame of reference (considered\
+      \ fixed with respect to the robot)--><virtual_joint child_link=\"arm_base_link\"\
+      \ name=\"base_joint\" parent_frame=\"base_footprint\" type=\"fixed\"/><!--DISABLE\
+      \ COLLISIONS: By default it is assumed that any link of the robot could potentially\
+      \ come into collision with any other link in the robot. This tag disables collision\
+      \ checking between a specified pair of links. --><disable_collisions link1=\"\
+      arm_base_link\" link2=\"link1\" reason=\"Adjacent\"/><disable_collisions link1=\"\
+      gripper_finger_link1\" link2=\"gripper_finger_link2\" reason=\"Never\"/><disable_collisions\
+      \ link1=\"gripper_finger_link1\" link2=\"link2\" reason=\"Never\"/><disable_collisions\
+      \ link1=\"gripper_finger_link1\" link2=\"link5\" reason=\"Default\"/><disable_collisions\
+      \ link1=\"gripper_finger_link1\" link2=\"link6\" reason=\"Adjacent\"/><disable_collisions\
+      \ link1=\"gripper_finger_link2\" link2=\"link2\" reason=\"Never\"/><disable_collisions\
+      \ link1=\"gripper_finger_link2\" link2=\"link5\" reason=\"Default\"/><disable_collisions\
+      \ link1=\"gripper_finger_link2\" link2=\"link6\" reason=\"Adjacent\"/><disable_collisions\
+      \ link1=\"link1\" link2=\"link2\" reason=\"Adjacent\"/><disable_collisions link1=\"\
+      link1\" link2=\"link4\" reason=\"Never\"/><disable_collisions link1=\"link1\"\
+      \ link2=\"link5\" reason=\"Never\"/><disable_collisions link1=\"link2\" link2=\"\
+      link3\" reason=\"Adjacent\"/><disable_collisions link1=\"link2\" link2=\"link4\"\
+      \ reason=\"Never\"/><disable_collisions link1=\"link2\" link2=\"link5\" reason=\"\
+      Never\"/><disable_collisions link1=\"link2\" link2=\"link6\" reason=\"Never\"\
+      /><disable_collisions link1=\"link3\" link2=\"link4\" reason=\"Adjacent\"/><disable_collisions\
+      \ link1=\"link4\" link2=\"link5\" reason=\"Adjacent\"/><disable_collisions link1=\"\
+      link4\" link2=\"link6\" reason=\"Never\"/><disable_collisions link1=\"link5\"\
+      \ link2=\"link6\" reason=\"Adjacent\"/></robot>"

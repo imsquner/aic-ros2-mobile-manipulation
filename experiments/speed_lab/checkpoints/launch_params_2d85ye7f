@@ -1,0 +1,4 @@
+/**:
+  ros__parameters:
+    debug_mode: false
+    use_sim_time: true

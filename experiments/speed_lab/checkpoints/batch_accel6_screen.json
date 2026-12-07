@@ -1,0 +1,8 @@
+{
+  "1_1": {
+    "target": 1.0,
+    "acceptance": "ERROR",
+    "kind": "straight_chassis_only",
+    "error": "RuntimeError('Relocation position not confirmed')"
+  }
+}

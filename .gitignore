@@ -11,3 +11,12 @@ build/
 install/
 log/
 logs/
+# Simulation images, videos, archives, and keys must never be committed
+*.vmdk
+*.vmem
+*.vhdx
+*.tar
+*.mp4
+*.img.xz
+*.key
+*_audit_key*

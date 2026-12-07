@@ -1,0 +1,2332 @@
+{
+  "0": {
+    "acceptance": "PASS",
+    "source_commit": "127ab2e1a6e2d6605866b62e928253b37121e6ff",
+    "plan": {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_0",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "red",
+          "count": 2,
+          "zone": "A"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "blue",
+          "count": 3,
+          "zone": "B"
+        }
+      ],
+      "calculation": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    "kind": "fixed_plan_execution_not_official_full_timing",
+    "task_result": {
+      "attempted": 5,
+      "attempts": [
+        {
+          "attempt_elapsed_sec": 28.133,
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot A1",
+          "ordinal": 1,
+          "predicted_step_sec": 71.156,
+          "runtime_scale_after": 0.85,
+          "runtime_scale_before": 1.0,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "attempt_elapsed_sec": 28.802,
+          "color": "red",
+          "cube": "red_cube_3",
+          "detail": "released and verified inside region at slot A2",
+          "ordinal": 2,
+          "predicted_step_sec": 38.037,
+          "runtime_scale_after": 0.7881,
+          "runtime_scale_before": 0.85,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "attempt_elapsed_sec": 34.638,
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot B1",
+          "ordinal": 3,
+          "predicted_step_sec": 43.713,
+          "runtime_scale_after": 0.739,
+          "runtime_scale_before": 0.7881,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 35.219,
+          "color": "blue",
+          "cube": "blue_cube_2",
+          "detail": "released and verified inside region at slot B2",
+          "ordinal": 4,
+          "predicted_step_sec": 40.235,
+          "runtime_scale_after": 0.7114,
+          "runtime_scale_before": 0.739,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 27.473,
+          "color": "blue",
+          "cube": "blue_cube_4",
+          "detail": "released and verified inside region at slot B3",
+          "ordinal": 5,
+          "predicted_step_sec": 33.299,
+          "runtime_scale_after": 0.674,
+          "runtime_scale_before": 0.7114,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        }
+      ],
+      "completed": 5,
+      "elapsed_sec": 155.03327254499982,
+      "failed": 0,
+      "failed_cubes": [],
+      "items": [
+        {
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot A1",
+          "elapsed_sec": 28.206671025000105,
+          "ordinal": 1,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_3",
+          "detail": "released and verified inside region at slot A2",
+          "elapsed_sec": 57.18525951399988,
+          "ordinal": 2,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot B1",
+          "elapsed_sec": 92.0329656189997,
+          "ordinal": 3,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_2",
+          "detail": "released and verified inside region at slot B2",
+          "elapsed_sec": 127.39806534099989,
+          "ordinal": 4,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_4",
+          "detail": "released and verified inside region at slot B3",
+          "elapsed_sec": 155.01345257699995,
+          "ordinal": 5,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        }
+      ],
+      "path_matrix": {
+        "file": "verification/path_matrix_world2_slots15_release_v2_20260927/static_path_matrix.json",
+        "reachable_edges": 503,
+        "source_hash": "970c1c6bcdb2dee77091e5e023dc345f9e27c41cbda8550ee509cdd44abbaef1"
+      },
+      "retry_count": 0,
+      "route_time_correction": {
+        "observation_count": 5,
+        "runtime_scale": 0.674
+      },
+      "state": "TASK_SUCCEEDED"
+    },
+    "wall_duration": 155.03908297399994,
+    "physical_placement_checks": [
+      {
+        "cube": "red_cube_1",
+        "zone": "A",
+        "xyz": [
+          -0.7829461559965271,
+          -9.63142181355043,
+          0.02224925977096389
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_3",
+        "zone": "A",
+        "xyz": [
+          -0.7198958329308458,
+          -9.617237860092278,
+          0.020533150099229906
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_3",
+        "zone": "B",
+        "xyz": [
+          1.7556196986568877,
+          -13.719253129338924,
+          0.021518707636951576
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_2",
+        "zone": "B",
+        "xyz": [
+          1.8562889914979652,
+          -13.441887786104774,
+          0.023785763869221134
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_4",
+        "zone": "B",
+        "xyz": [
+          2.13879115613526,
+          -13.100026685432951,
+          0.023583409335374388
+        ],
+        "strict_all_corners": true
+      }
+    ],
+    "execution_pass": true,
+    "strict_placement_count": 5,
+    "contacts": {
+      "messages": 150520,
+      "coverage": "direct_world_update_ticks",
+      "all_contacts": 3772298,
+      "robot_non_ground_contacts": 0,
+      "forbidden_robot_contacts": 0
+    },
+    "contact_policy": "Direct world-update contact details; ground/self excluded, gripper/link6-resource interactions permitted."
+  },
+  "1": {
+    "acceptance": "PASS",
+    "source_commit": "127ab2e1a6e2d6605866b62e928253b37121e6ff",
+    "plan": {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_1",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "blue",
+          "count": 2,
+          "zone": "B"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "red",
+          "count": 3,
+          "zone": "A"
+        }
+      ],
+      "calculation": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    "kind": "fixed_plan_execution_not_official_full_timing",
+    "task_result": {
+      "attempted": 5,
+      "attempts": [
+        {
+          "attempt_elapsed_sec": 30.756,
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot B1",
+          "ordinal": 1,
+          "predicted_step_sec": 69.807,
+          "runtime_scale_after": 0.85,
+          "runtime_scale_before": 1.0,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 32.556,
+          "color": "blue",
+          "cube": "blue_cube_4",
+          "detail": "released and verified inside region at slot B2",
+          "ordinal": 2,
+          "predicted_step_sec": 41.818,
+          "runtime_scale_after": 0.7935,
+          "runtime_scale_before": 0.85,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 39.579,
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot A1",
+          "ordinal": 3,
+          "predicted_step_sec": 43.667,
+          "runtime_scale_after": 0.7712,
+          "runtime_scale_before": 0.7935,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "attempt_elapsed_sec": 38.726,
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot A2",
+          "ordinal": 4,
+          "predicted_step_sec": 44.993,
+          "runtime_scale_after": 0.739,
+          "runtime_scale_before": 0.7712,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "attempt_elapsed_sec": 26.663,
+          "color": "red",
+          "cube": "red_cube_3",
+          "detail": "released and verified inside region at slot A3",
+          "ordinal": 5,
+          "predicted_step_sec": 31.876,
+          "runtime_scale_after": 0.7027,
+          "runtime_scale_before": 0.739,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        }
+      ],
+      "completed": 5,
+      "elapsed_sec": 169.05287560099987,
+      "failed": 0,
+      "failed_cubes": [],
+      "items": [
+        {
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot B1",
+          "elapsed_sec": 30.785248164999757,
+          "ordinal": 1,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_4",
+          "detail": "released and verified inside region at slot B2",
+          "elapsed_sec": 63.49982959800036,
+          "ordinal": 2,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot A1",
+          "elapsed_sec": 103.31503500300005,
+          "ordinal": 3,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot A2",
+          "elapsed_sec": 142.213525313,
+          "ordinal": 4,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_3",
+          "detail": "released and verified inside region at slot A3",
+          "elapsed_sec": 169.02453854600026,
+          "ordinal": 5,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        }
+      ],
+      "path_matrix": {
+        "file": "verification/path_matrix_world2_slots15_release_v2_20260927/static_path_matrix.json",
+        "reachable_edges": 503,
+        "source_hash": "970c1c6bcdb2dee77091e5e023dc345f9e27c41cbda8550ee509cdd44abbaef1"
+      },
+      "retry_count": 0,
+      "route_time_correction": {
+        "observation_count": 5,
+        "runtime_scale": 0.7027
+      },
+      "state": "TASK_SUCCEEDED"
+    },
+    "wall_duration": 169.05894694500057,
+    "physical_placement_checks": [
+      {
+        "cube": "blue_cube_3",
+        "zone": "B",
+        "xyz": [
+          1.7220818296899447,
+          -13.784032370485223,
+          0.021404224979452553
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_4",
+        "zone": "B",
+        "xyz": [
+          2.0093675373361335,
+          -13.559895306110203,
+          0.02187603864371671
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_1",
+        "zone": "A",
+        "xyz": [
+          -0.7611872766657476,
+          -9.647108795354942,
+          0.020856875358724478
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_4",
+        "zone": "A",
+        "xyz": [
+          -0.9182667386302786,
+          -9.551440007409225,
+          0.023806585432444103
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_3",
+        "zone": "A",
+        "xyz": [
+          -0.9757203724968608,
+          -9.30755435158798,
+          0.02179205120416579
+        ],
+        "strict_all_corners": true
+      }
+    ],
+    "execution_pass": true,
+    "strict_placement_count": 5,
+    "contacts": {
+      "messages": 164535,
+      "coverage": "direct_world_update_ticks",
+      "all_contacts": 4121085,
+      "robot_non_ground_contacts": 0,
+      "forbidden_robot_contacts": 0
+    },
+    "contact_policy": "Direct world-update contact details; ground/self excluded, gripper/link6-resource interactions permitted."
+  },
+  "2": {
+    "acceptance": "PASS",
+    "source_commit": "127ab2e1a6e2d6605866b62e928253b37121e6ff",
+    "plan": {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_2",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "red",
+          "count": 2,
+          "zone": "C"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "blue",
+          "count": 3,
+          "zone": "A"
+        }
+      ],
+      "calculation": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    "kind": "fixed_plan_execution_not_official_full_timing",
+    "task_result": {
+      "attempted": 5,
+      "attempts": [
+        {
+          "attempt_elapsed_sec": 34.354,
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot C1",
+          "ordinal": 1,
+          "predicted_step_sec": 79.943,
+          "runtime_scale_after": 0.85,
+          "runtime_scale_before": 1.0,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "attempt_elapsed_sec": 37.334,
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot C2",
+          "ordinal": 2,
+          "predicted_step_sec": 49.349,
+          "runtime_scale_after": 0.7879,
+          "runtime_scale_before": 0.85,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "attempt_elapsed_sec": 62.89,
+          "color": "blue",
+          "cube": "blue_cube_4",
+          "detail": "released and verified inside region at slot A1",
+          "ordinal": 3,
+          "predicted_step_sec": 54.216,
+          "runtime_scale_after": 0.8257,
+          "runtime_scale_before": 0.7879,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "attempt_elapsed_sec": 34.061,
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot A2",
+          "ordinal": 4,
+          "predicted_step_sec": 41.645,
+          "runtime_scale_after": 0.7806,
+          "runtime_scale_before": 0.8257,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "attempt_elapsed_sec": 26.895,
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot A3",
+          "ordinal": 5,
+          "predicted_step_sec": 38.767,
+          "runtime_scale_after": 0.7089,
+          "runtime_scale_before": 0.7806,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        }
+      ],
+      "completed": 5,
+      "elapsed_sec": 196.42374221700084,
+      "failed": 0,
+      "failed_cubes": [],
+      "items": [
+        {
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot C1",
+          "elapsed_sec": 34.40420409500075,
+          "ordinal": 1,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot C2",
+          "elapsed_sec": 71.92104385200037,
+          "ordinal": 2,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_4",
+          "detail": "released and verified inside region at slot A1",
+          "elapsed_sec": 135.08883421600058,
+          "ordinal": 3,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot A2",
+          "elapsed_sec": 169.3344381650004,
+          "ordinal": 4,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot A3",
+          "elapsed_sec": 196.4003520920005,
+          "ordinal": 5,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        }
+      ],
+      "path_matrix": {
+        "file": "verification/path_matrix_world2_slots15_release_v2_20260927/static_path_matrix.json",
+        "reachable_edges": 503,
+        "source_hash": "970c1c6bcdb2dee77091e5e023dc345f9e27c41cbda8550ee509cdd44abbaef1"
+      },
+      "retry_count": 0,
+      "route_time_correction": {
+        "observation_count": 5,
+        "runtime_scale": 0.7089
+      },
+      "state": "TASK_SUCCEEDED"
+    },
+    "wall_duration": 196.4349656839995,
+    "physical_placement_checks": [
+      {
+        "cube": "red_cube_4",
+        "zone": "C",
+        "xyz": [
+          -1.968311886088023,
+          -9.694475722242746,
+          0.02235628741745166
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_1",
+        "zone": "C",
+        "xyz": [
+          -1.8847575445433011,
+          -9.873705502993266,
+          0.024140703698674788
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_4",
+        "zone": "A",
+        "xyz": [
+          -0.7622850187303043,
+          -9.592541951416896,
+          0.020239332454222447
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_1",
+        "zone": "A",
+        "xyz": [
+          -0.8035012618130731,
+          -9.382811893578891,
+          0.02407168881157496
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_3",
+        "zone": "A",
+        "xyz": [
+          -1.1860137031406583,
+          -9.23226347561568,
+          0.02377805753132693
+        ],
+        "strict_all_corners": true
+      }
+    ],
+    "execution_pass": true,
+    "strict_placement_count": 5,
+    "contacts": {
+      "messages": 190683,
+      "coverage": "direct_world_update_ticks",
+      "all_contacts": 4770699,
+      "robot_non_ground_contacts": 0,
+      "forbidden_robot_contacts": 0
+    },
+    "contact_policy": "Direct world-update contact details; ground/self excluded, gripper/link6-resource interactions permitted."
+  },
+  "3": {
+    "acceptance": "PASS",
+    "source_commit": "0b2b9beb005c4f8b120fda972150e2fa85f4c9aa",
+    "plan": {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_3",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "blue",
+          "count": 2,
+          "zone": "A"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "red",
+          "count": 3,
+          "zone": "C"
+        }
+      ],
+      "calculation": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    "kind": "fixed_plan_execution_not_official_full_timing",
+    "task_result": {
+      "attempted": 5,
+      "attempts": [
+        {
+          "attempt_elapsed_sec": 26.808,
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot A1",
+          "ordinal": 1,
+          "predicted_step_sec": 63.874,
+          "runtime_scale_after": 0.85,
+          "runtime_scale_before": 1.0,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "attempt_elapsed_sec": 34.724,
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot A2",
+          "ordinal": 2,
+          "predicted_step_sec": 42.893,
+          "runtime_scale_after": 0.8014,
+          "runtime_scale_before": 0.85,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "attempt_elapsed_sec": 37.508,
+          "color": "red",
+          "cube": "red_cube_3",
+          "detail": "released and verified inside region at slot C1",
+          "ordinal": 3,
+          "predicted_step_sec": 50.023,
+          "runtime_scale_after": 0.7413,
+          "runtime_scale_before": 0.8014,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "attempt_elapsed_sec": 37.669,
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot C2",
+          "ordinal": 4,
+          "predicted_step_sec": 46.725,
+          "runtime_scale_after": 0.6982,
+          "runtime_scale_before": 0.7413,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "attempt_elapsed_sec": 33.941,
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot C3",
+          "ordinal": 5,
+          "predicted_step_sec": 39.591,
+          "runtime_scale_after": 0.6683,
+          "runtime_scale_before": 0.6982,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        }
+      ],
+      "completed": 5,
+      "elapsed_sec": 171.61492738200013,
+      "failed": 0,
+      "failed_cubes": [],
+      "items": [
+        {
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot A1",
+          "elapsed_sec": 26.834011508999538,
+          "ordinal": 1,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot A2",
+          "elapsed_sec": 61.81025168100041,
+          "ordinal": 2,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_3",
+          "detail": "released and verified inside region at slot C1",
+          "elapsed_sec": 99.56520915799956,
+          "ordinal": 3,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot C2",
+          "elapsed_sec": 137.4432316929997,
+          "ordinal": 4,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot C3",
+          "elapsed_sec": 171.58502792200034,
+          "ordinal": 5,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        }
+      ],
+      "path_matrix": {
+        "file": "verification/path_matrix_world2_slots15_release_v2_20260927/static_path_matrix.json",
+        "reachable_edges": 503,
+        "source_hash": "970c1c6bcdb2dee77091e5e023dc345f9e27c41cbda8550ee509cdd44abbaef1"
+      },
+      "retry_count": 0,
+      "route_time_correction": {
+        "observation_count": 5,
+        "runtime_scale": 0.6683
+      },
+      "state": "TASK_SUCCEEDED"
+    },
+    "wall_duration": 171.61704809099956,
+    "physical_placement_checks": [
+      {
+        "cube": "blue_cube_3",
+        "zone": "A",
+        "xyz": [
+          -0.7413620040087573,
+          -9.652930565103347,
+          0.02324300709333372
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_1",
+        "zone": "A",
+        "xyz": [
+          -0.8355062559981071,
+          -9.360904486986822,
+          0.02396137799316107
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_3",
+        "zone": "C",
+        "xyz": [
+          -2.103772195255236,
+          -9.688295010897615,
+          0.02161631990489602
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_4",
+        "zone": "C",
+        "xyz": [
+          -1.8816950502444265,
+          -9.866855741215529,
+          0.02335706574424176
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_1",
+        "zone": "C",
+        "xyz": [
+          -1.7246331991600123,
+          -10.088075904133863,
+          0.023938170321235325
+        ],
+        "strict_all_corners": true
+      }
+    ],
+    "execution_pass": true,
+    "strict_placement_count": 5,
+    "contacts": {
+      "messages": 166858,
+      "coverage": "direct_world_update_ticks",
+      "all_contacts": 4167692,
+      "robot_non_ground_contacts": 0,
+      "forbidden_robot_contacts": 0
+    },
+    "contact_policy": "Direct world-update contact details; ground/self excluded, gripper/link6-resource interactions permitted."
+  },
+  "4": {
+    "acceptance": "PASS",
+    "source_commit": "0b2b9beb005c4f8b120fda972150e2fa85f4c9aa",
+    "plan": {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_4",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "red",
+          "count": 3,
+          "zone": "B"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "blue",
+          "count": 2,
+          "zone": "C"
+        }
+      ],
+      "calculation": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    "kind": "fixed_plan_execution_not_official_full_timing",
+    "task_result": {
+      "attempted": 5,
+      "attempts": [
+        {
+          "attempt_elapsed_sec": 30.607,
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot B1",
+          "ordinal": 1,
+          "predicted_step_sec": 75.217,
+          "runtime_scale_after": 0.85,
+          "runtime_scale_before": 1.0,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 32.36,
+          "color": "red",
+          "cube": "red_cube_2",
+          "detail": "released and verified inside region at slot B2",
+          "ordinal": 2,
+          "predicted_step_sec": 46.518,
+          "runtime_scale_after": 0.7724,
+          "runtime_scale_before": 0.85,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 34.006,
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot B3",
+          "ordinal": 3,
+          "predicted_step_sec": 39.262,
+          "runtime_scale_after": 0.7414,
+          "runtime_scale_before": 0.7724,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 37.049,
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot C1",
+          "ordinal": 4,
+          "predicted_step_sec": 46.643,
+          "runtime_scale_after": 0.6956,
+          "runtime_scale_before": 0.7414,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "attempt_elapsed_sec": 32.8,
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot C2",
+          "ordinal": 5,
+          "predicted_step_sec": 38.603,
+          "runtime_scale_after": 0.6643,
+          "runtime_scale_before": 0.6956,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        }
+      ],
+      "completed": 5,
+      "elapsed_sec": 167.701627636,
+      "failed": 0,
+      "failed_cubes": [],
+      "items": [
+        {
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot B1",
+          "elapsed_sec": 30.64470221099964,
+          "ordinal": 1,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_2",
+          "detail": "released and verified inside region at slot B2",
+          "elapsed_sec": 63.20841044200006,
+          "ordinal": 2,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot B3",
+          "elapsed_sec": 97.3848783859994,
+          "ordinal": 3,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot C1",
+          "elapsed_sec": 134.68805108499964,
+          "ordinal": 4,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot C2",
+          "elapsed_sec": 167.6641809769999,
+          "ordinal": 5,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        }
+      ],
+      "path_matrix": {
+        "file": "verification/path_matrix_world2_slots15_release_v2_20260927/static_path_matrix.json",
+        "reachable_edges": 503,
+        "source_hash": "970c1c6bcdb2dee77091e5e023dc345f9e27c41cbda8550ee509cdd44abbaef1"
+      },
+      "retry_count": 0,
+      "route_time_correction": {
+        "observation_count": 5,
+        "runtime_scale": 0.6643
+      },
+      "state": "TASK_SUCCEEDED"
+    },
+    "wall_duration": 167.71086743400065,
+    "physical_placement_checks": [
+      {
+        "cube": "red_cube_1",
+        "zone": "B",
+        "xyz": [
+          1.7427278131377717,
+          -13.765149354576257,
+          0.022100388493267314
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_2",
+        "zone": "B",
+        "xyz": [
+          1.9420012333693062,
+          -13.39811194101879,
+          0.023397323012826664
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_4",
+        "zone": "B",
+        "xyz": [
+          2.086984322951107,
+          -13.322586710768329,
+          0.022766423720270906
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_1",
+        "zone": "C",
+        "xyz": [
+          -2.0585101548319575,
+          -9.653467813124811,
+          0.02405936196367213
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_3",
+        "zone": "C",
+        "xyz": [
+          -1.7041095911962725,
+          -9.904654048107943,
+          0.02246215178170358
+        ],
+        "strict_all_corners": true
+      }
+    ],
+    "execution_pass": true,
+    "strict_placement_count": 5,
+    "contacts": {
+      "messages": 162659,
+      "coverage": "direct_world_update_ticks",
+      "all_contacts": 4074563,
+      "robot_non_ground_contacts": 0,
+      "forbidden_robot_contacts": 0
+    },
+    "contact_policy": "Direct world-update contact details; ground/self excluded, gripper/link6-resource interactions permitted."
+  },
+  "5": {
+    "acceptance": "PASS",
+    "source_commit": "0b2b9beb005c4f8b120fda972150e2fa85f4c9aa",
+    "plan": {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_5",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "blue",
+          "count": 3,
+          "zone": "C"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "red",
+          "count": 2,
+          "zone": "B"
+        }
+      ],
+      "calculation": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    "kind": "fixed_plan_execution_not_official_full_timing",
+    "task_result": {
+      "attempted": 5,
+      "attempts": [
+        {
+          "attempt_elapsed_sec": 28.244,
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot C1",
+          "ordinal": 1,
+          "predicted_step_sec": 70.11,
+          "runtime_scale_after": 0.85,
+          "runtime_scale_before": 1.0,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "attempt_elapsed_sec": 39.979,
+          "color": "blue",
+          "cube": "blue_cube_2",
+          "detail": "released and verified inside region at slot C2",
+          "ordinal": 2,
+          "predicted_step_sec": 60.719,
+          "runtime_scale_after": 0.7629,
+          "runtime_scale_before": 0.85,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "attempt_elapsed_sec": 37.155,
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot C3",
+          "ordinal": 3,
+          "predicted_step_sec": 48.011,
+          "runtime_scale_after": 0.7111,
+          "runtime_scale_before": 0.7629,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "attempt_elapsed_sec": 43.329,
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot B1",
+          "ordinal": 4,
+          "predicted_step_sec": 39.41,
+          "runtime_scale_after": 0.7324,
+          "runtime_scale_before": 0.7111,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 32.731,
+          "color": "red",
+          "cube": "red_cube_2",
+          "detail": "released and verified inside region at slot B2",
+          "ordinal": 5,
+          "predicted_step_sec": 39.469,
+          "runtime_scale_after": 0.6949,
+          "runtime_scale_before": 0.7324,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        }
+      ],
+      "completed": 5,
+      "elapsed_sec": 182.27826480500062,
+      "failed": 0,
+      "failed_cubes": [],
+      "items": [
+        {
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot C1",
+          "elapsed_sec": 28.2808389970005,
+          "ordinal": 1,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_2",
+          "detail": "released and verified inside region at slot C2",
+          "elapsed_sec": 68.43574844000068,
+          "ordinal": 2,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot C3",
+          "elapsed_sec": 105.77795228000014,
+          "ordinal": 3,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot B1",
+          "elapsed_sec": 149.33907086,
+          "ordinal": 4,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_2",
+          "detail": "released and verified inside region at slot B2",
+          "elapsed_sec": 182.274948708,
+          "ordinal": 5,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        }
+      ],
+      "path_matrix": {
+        "file": "verification/path_matrix_world2_slots15_release_v2_20260927/static_path_matrix.json",
+        "reachable_edges": 503,
+        "source_hash": "970c1c6bcdb2dee77091e5e023dc345f9e27c41cbda8550ee509cdd44abbaef1"
+      },
+      "retry_count": 0,
+      "route_time_correction": {
+        "observation_count": 5,
+        "runtime_scale": 0.6949
+      },
+      "state": "TASK_SUCCEEDED"
+    },
+    "wall_duration": 182.2931076370005,
+    "physical_placement_checks": [
+      {
+        "cube": "blue_cube_3",
+        "zone": "C",
+        "xyz": [
+          -2.0577362248095104,
+          -9.6384272646873,
+          0.023185389914535066
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_2",
+        "zone": "C",
+        "xyz": [
+          -1.8859957172506772,
+          -9.88040025856175,
+          0.024098471024297446
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_1",
+        "zone": "C",
+        "xyz": [
+          -1.6875356671419732,
+          -10.173737406368552,
+          0.02409430401427067
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_4",
+        "zone": "B",
+        "xyz": [
+          1.7861773666730478,
+          -13.756797099075776,
+          0.02244889958236403
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_2",
+        "zone": "B",
+        "xyz": [
+          1.912301584676931,
+          -13.458745838053044,
+          0.020504113379023046
+        ],
+        "strict_all_corners": true
+      }
+    ],
+    "execution_pass": true,
+    "strict_placement_count": 5,
+    "contacts": {
+      "messages": 177074,
+      "coverage": "direct_world_update_ticks",
+      "all_contacts": 4425367,
+      "robot_non_ground_contacts": 0,
+      "forbidden_robot_contacts": 0
+    },
+    "contact_policy": "Direct world-update contact details; ground/self excluded, gripper/link6-resource interactions permitted."
+  },
+  "6": {
+    "acceptance": "PASS",
+    "source_commit": "0b2b9beb005c4f8b120fda972150e2fa85f4c9aa",
+    "plan": {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_6",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "red",
+          "count": 3,
+          "zone": "A"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "blue",
+          "count": 2,
+          "zone": "C"
+        }
+      ],
+      "calculation": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    "kind": "fixed_plan_execution_not_official_full_timing",
+    "task_result": {
+      "attempted": 5,
+      "attempts": [
+        {
+          "attempt_elapsed_sec": 31.329,
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot A1",
+          "ordinal": 1,
+          "predicted_step_sec": 71.156,
+          "runtime_scale_after": 0.85,
+          "runtime_scale_before": 1.0,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "attempt_elapsed_sec": 37.709,
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot A2",
+          "ordinal": 2,
+          "predicted_step_sec": 49.713,
+          "runtime_scale_after": 0.7884,
+          "runtime_scale_before": 0.85,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "attempt_elapsed_sec": 29.524,
+          "color": "red",
+          "cube": "red_cube_3",
+          "detail": "released and verified inside region at slot A3",
+          "ordinal": 3,
+          "predicted_step_sec": 34.627,
+          "runtime_scale_after": 0.7536,
+          "runtime_scale_before": 0.7884,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "attempt_elapsed_sec": 36.828,
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot C1",
+          "ordinal": 4,
+          "predicted_step_sec": 46.493,
+          "runtime_scale_after": 0.7066,
+          "runtime_scale_before": 0.7536,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "attempt_elapsed_sec": 31.495,
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot C2",
+          "ordinal": 5,
+          "predicted_step_sec": 39.177,
+          "runtime_scale_after": 0.665,
+          "runtime_scale_before": 0.7066,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        }
+      ],
+      "completed": 5,
+      "elapsed_sec": 167.68410245700034,
+      "failed": 0,
+      "failed_cubes": [],
+      "items": [
+        {
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot A1",
+          "elapsed_sec": 31.368608112000402,
+          "ordinal": 1,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot A2",
+          "elapsed_sec": 69.28285974200026,
+          "ordinal": 2,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_3",
+          "detail": "released and verified inside region at slot A3",
+          "elapsed_sec": 98.9562560860004,
+          "ordinal": 3,
+          "sequence": 1,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot C1",
+          "elapsed_sec": 135.9891504269999,
+          "ordinal": 4,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot C2",
+          "elapsed_sec": 167.67355090399997,
+          "ordinal": 5,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        }
+      ],
+      "path_matrix": {
+        "file": "verification/path_matrix_world2_slots15_release_v2_20260927/static_path_matrix.json",
+        "reachable_edges": 503,
+        "source_hash": "970c1c6bcdb2dee77091e5e023dc345f9e27c41cbda8550ee509cdd44abbaef1"
+      },
+      "retry_count": 0,
+      "route_time_correction": {
+        "observation_count": 5,
+        "runtime_scale": 0.665
+      },
+      "state": "TASK_SUCCEEDED"
+    },
+    "wall_duration": 167.69270891699944,
+    "physical_placement_checks": [
+      {
+        "cube": "red_cube_1",
+        "zone": "A",
+        "xyz": [
+          -0.7981995779003435,
+          -9.645630360417366,
+          0.023181197057002625
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_4",
+        "zone": "A",
+        "xyz": [
+          -0.9206790795023505,
+          -9.493372056163235,
+          0.02355827262127244
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_3",
+        "zone": "A",
+        "xyz": [
+          -0.9409079243386672,
+          -9.325217495209348,
+          0.021532598671836368
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_1",
+        "zone": "C",
+        "xyz": [
+          -2.0976296414646773,
+          -9.667535874785859,
+          0.021947638210763426
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_3",
+        "zone": "C",
+        "xyz": [
+          -1.901196350251738,
+          -9.862853792977845,
+          0.022542984375318792
+        ],
+        "strict_all_corners": true
+      }
+    ],
+    "execution_pass": true,
+    "strict_placement_count": 5,
+    "contacts": {
+      "messages": 163128,
+      "coverage": "direct_world_update_ticks",
+      "all_contacts": 4076995,
+      "robot_non_ground_contacts": 0,
+      "forbidden_robot_contacts": 0
+    },
+    "contact_policy": "Direct world-update contact details; ground/self excluded, gripper/link6-resource interactions permitted."
+  },
+  "7": {
+    "acceptance": "FAIL",
+    "source_commit": "0b2b9beb005c4f8b120fda972150e2fa85f4c9aa",
+    "plan": {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_7",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "blue",
+          "count": 3,
+          "zone": "B"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "red",
+          "count": 2,
+          "zone": "C"
+        }
+      ],
+      "calculation": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    "kind": "fixed_plan_execution_not_official_full_timing",
+    "task_result": {
+      "attempted": 5,
+      "attempts": [
+        {
+          "attempt_elapsed_sec": 31.806,
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot B1",
+          "ordinal": 1,
+          "predicted_step_sec": 69.807,
+          "runtime_scale_after": 0.85,
+          "runtime_scale_before": 1.0,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 39.745,
+          "color": "blue",
+          "cube": "blue_cube_2",
+          "detail": "released and verified inside region at slot B2",
+          "ordinal": 2,
+          "predicted_step_sec": 46.446,
+          "runtime_scale_after": 0.8132,
+          "runtime_scale_before": 0.85,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 29.272,
+          "color": "blue",
+          "cube": "blue_cube_4",
+          "detail": "released within nearby tolerance at B3; slot remains physically occupied",
+          "ordinal": 3,
+          "predicted_step_sec": 38.837,
+          "runtime_scale_after": 0.7531,
+          "runtime_scale_before": 0.8132,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 33.867,
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot C1",
+          "ordinal": 4,
+          "predicted_step_sec": 45.83,
+          "runtime_scale_after": 0.6941,
+          "runtime_scale_before": 0.7531,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "attempt_elapsed_sec": 31.337,
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot C2",
+          "ordinal": 5,
+          "predicted_step_sec": 39.699,
+          "runtime_scale_after": 0.6503,
+          "runtime_scale_before": 0.6941,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        }
+      ],
+      "completed": 5,
+      "elapsed_sec": 166.9195244349994,
+      "failed": 0,
+      "failed_cubes": [],
+      "items": [
+        {
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot B1",
+          "elapsed_sec": 31.839923099999396,
+          "ordinal": 1,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_2",
+          "detail": "released and verified inside region at slot B2",
+          "elapsed_sec": 71.81403887499982,
+          "ordinal": 2,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_4",
+          "detail": "released within nearby tolerance at B3; slot remains physically occupied",
+          "elapsed_sec": 101.21993917199961,
+          "ordinal": 3,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot C1",
+          "elapsed_sec": 135.32411541999954,
+          "ordinal": 4,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot C2",
+          "elapsed_sec": 166.89866837199952,
+          "ordinal": 5,
+          "sequence": 2,
+          "success": true,
+          "zone": "C"
+        }
+      ],
+      "path_matrix": {
+        "file": "verification/path_matrix_world2_slots15_release_v2_20260927/static_path_matrix.json",
+        "reachable_edges": 503,
+        "source_hash": "970c1c6bcdb2dee77091e5e023dc345f9e27c41cbda8550ee509cdd44abbaef1"
+      },
+      "retry_count": 0,
+      "route_time_correction": {
+        "observation_count": 5,
+        "runtime_scale": 0.6503
+      },
+      "state": "TASK_SUCCEEDED"
+    },
+    "wall_duration": 166.92670515099962,
+    "physical_placement_checks": [
+      {
+        "cube": "blue_cube_3",
+        "zone": "B",
+        "xyz": [
+          1.7371084476745164,
+          -13.711861297605708,
+          0.022247811258926286
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_2",
+        "zone": "B",
+        "xyz": [
+          1.9420829403273332,
+          -13.35221689706163,
+          0.021318157731861045
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_4",
+        "zone": "B",
+        "xyz": [
+          2.2712240368223724,
+          -13.132801750573984,
+          0.023695655037181025
+        ],
+        "strict_all_corners": false
+      },
+      {
+        "cube": "red_cube_4",
+        "zone": "C",
+        "xyz": [
+          -1.9867117710592501,
+          -9.607337550844843,
+          0.02353593100410346
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_1",
+        "zone": "C",
+        "xyz": [
+          -1.8134349713198958,
+          -9.84885279336572,
+          0.024077714484267775
+        ],
+        "strict_all_corners": true
+      }
+    ],
+    "execution_pass": true,
+    "strict_placement_count": 4,
+    "contacts": {
+      "messages": 162030,
+      "coverage": "direct_world_update_ticks",
+      "all_contacts": 4062066,
+      "robot_non_ground_contacts": 0,
+      "forbidden_robot_contacts": 0
+    },
+    "contact_policy": "Direct world-update contact details; ground/self excluded, gripper/link6-resource interactions permitted."
+  },
+  "8": {
+    "acceptance": "FAIL",
+    "source_commit": "0b2b9beb005c4f8b120fda972150e2fa85f4c9aa",
+    "plan": {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_8",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "red",
+          "count": 2,
+          "zone": "B"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "blue",
+          "count": 3,
+          "zone": "A"
+        }
+      ],
+      "calculation": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    "kind": "fixed_plan_execution_not_official_full_timing",
+    "task_result": {
+      "attempted": 5,
+      "attempts": [
+        {
+          "attempt_elapsed_sec": 38.573,
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot B1",
+          "ordinal": 1,
+          "predicted_step_sec": 75.217,
+          "runtime_scale_after": 0.8538,
+          "runtime_scale_before": 1.0,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 74.591,
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot B2",
+          "ordinal": 2,
+          "predicted_step_sec": 44.436,
+          "runtime_scale_after": 1.0277,
+          "runtime_scale_before": 0.8538,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 40.747,
+          "color": "blue",
+          "cube": "blue_cube_4",
+          "detail": "released and verified inside region at slot A1",
+          "ordinal": 3,
+          "predicted_step_sec": 64.44,
+          "runtime_scale_after": 0.9143,
+          "runtime_scale_before": 1.0277,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "attempt_elapsed_sec": 33.616,
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot A2",
+          "ordinal": 4,
+          "predicted_step_sec": 46.31,
+          "runtime_scale_after": 0.8391,
+          "runtime_scale_before": 0.9143,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "attempt_elapsed_sec": 25.269,
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot A3",
+          "ordinal": 5,
+          "predicted_step_sec": 41.704,
+          "runtime_scale_after": 0.7399,
+          "runtime_scale_before": 0.8391,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        }
+      ],
+      "completed": 5,
+      "elapsed_sec": 213.7145751300004,
+      "failed": 0,
+      "failed_cubes": [],
+      "items": [
+        {
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot B1",
+          "elapsed_sec": 38.61411959199995,
+          "ordinal": 1,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot B2",
+          "elapsed_sec": 113.40142558000025,
+          "ordinal": 2,
+          "sequence": 1,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_4",
+          "detail": "released and verified inside region at slot A1",
+          "elapsed_sec": 154.40334627300035,
+          "ordinal": 3,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot A2",
+          "elapsed_sec": 188.22917231800056,
+          "ordinal": 4,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot A3",
+          "elapsed_sec": 213.68116807800016,
+          "ordinal": 5,
+          "sequence": 2,
+          "success": true,
+          "zone": "A"
+        }
+      ],
+      "path_matrix": {
+        "file": "verification/path_matrix_world2_slots15_release_v2_20260927/static_path_matrix.json",
+        "reachable_edges": 503,
+        "source_hash": "970c1c6bcdb2dee77091e5e023dc345f9e27c41cbda8550ee509cdd44abbaef1"
+      },
+      "retry_count": 0,
+      "route_time_correction": {
+        "observation_count": 5,
+        "runtime_scale": 0.7399
+      },
+      "state": "TASK_SUCCEEDED"
+    },
+    "wall_duration": 213.7237888870004,
+    "physical_placement_checks": [
+      {
+        "cube": "red_cube_1",
+        "zone": "B",
+        "xyz": [
+          1.669247161527899,
+          -13.74575582673137,
+          0.021208052719184665
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_4",
+        "zone": "B",
+        "xyz": [
+          1.9940497476242747,
+          -13.567956270678478,
+          0.02371000251398726
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_4",
+        "zone": "A",
+        "xyz": [
+          -0.6167198322811525,
+          -9.563500833172913,
+          0.021747436186862947
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_1",
+        "zone": "A",
+        "xyz": [
+          -0.7577476729486419,
+          -9.412474285240156,
+          0.023858617309955664
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_3",
+        "zone": "A",
+        "xyz": [
+          -1.1129684911349944,
+          -9.256756541432148,
+          0.022839523385373182
+        ],
+        "strict_all_corners": true
+      }
+    ],
+    "execution_pass": false,
+    "strict_placement_count": 5,
+    "contacts": {
+      "messages": 206624,
+      "coverage": "direct_world_update_ticks",
+      "all_contacts": 5122026,
+      "robot_non_ground_contacts": 2946,
+      "forbidden_robot_contacts": 2946
+    },
+    "contact_policy": "Direct world-update contact details; ground/self excluded, gripper/link6-resource interactions permitted."
+  },
+  "9": {
+    "acceptance": "FAIL",
+    "source_commit": "0b2b9beb005c4f8b120fda972150e2fa85f4c9aa",
+    "plan": {
+      "schema_version": "1.0",
+      "question": "Fixed execution-chain audit; no API was called.",
+      "mapping_rule": "Explicit fixed color/quantity/zone sequence for paired speed comparison.",
+      "round_id": "speedlab_case_9",
+      "generation": 1,
+      "valid": true,
+      "ordered_tasks": [
+        {
+          "sequence": 1,
+          "variable": "x",
+          "color": "blue",
+          "count": 2,
+          "zone": "C"
+        },
+        {
+          "sequence": 2,
+          "variable": "y",
+          "color": "red",
+          "count": 3,
+          "zone": "B"
+        }
+      ],
+      "calculation": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    "kind": "fixed_plan_execution_not_official_full_timing",
+    "task_result": {
+      "attempted": 5,
+      "attempts": [
+        {
+          "attempt_elapsed_sec": 33.44,
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot C1",
+          "ordinal": 1,
+          "predicted_step_sec": 70.11,
+          "runtime_scale_after": 0.85,
+          "runtime_scale_before": 1.0,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "attempt_elapsed_sec": 39.823,
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot C2",
+          "ordinal": 2,
+          "predicted_step_sec": 53.866,
+          "runtime_scale_after": 0.7835,
+          "runtime_scale_before": 0.85,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "attempt_elapsed_sec": 57.449,
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot B1",
+          "ordinal": 3,
+          "predicted_step_sec": 47.291,
+          "runtime_scale_after": 0.834,
+          "runtime_scale_before": 0.7835,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 36.435,
+          "color": "red",
+          "cube": "red_cube_2",
+          "detail": "released and verified inside region at slot B2",
+          "ordinal": 4,
+          "predicted_step_sec": 45.751,
+          "runtime_scale_after": 0.7831,
+          "runtime_scale_before": 0.834,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "attempt_elapsed_sec": 36.906,
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot B3",
+          "ordinal": 5,
+          "predicted_step_sec": 39.146,
+          "runtime_scale_after": 0.7696,
+          "runtime_scale_before": 0.7831,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        }
+      ],
+      "completed": 5,
+      "elapsed_sec": 205.02280802899986,
+      "failed": 0,
+      "failed_cubes": [],
+      "items": [
+        {
+          "color": "blue",
+          "cube": "blue_cube_3",
+          "detail": "released and verified inside region at slot C1",
+          "elapsed_sec": 33.495940259000236,
+          "ordinal": 1,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "color": "blue",
+          "cube": "blue_cube_1",
+          "detail": "released and verified inside region at slot C2",
+          "elapsed_sec": 73.5157700360005,
+          "ordinal": 2,
+          "sequence": 1,
+          "success": true,
+          "zone": "C"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_1",
+          "detail": "released and verified inside region at slot B1",
+          "elapsed_sec": 131.21871551799995,
+          "ordinal": 3,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_2",
+          "detail": "released and verified inside region at slot B2",
+          "elapsed_sec": 167.89252507699985,
+          "ordinal": 4,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        },
+        {
+          "color": "red",
+          "cube": "red_cube_4",
+          "detail": "released and verified inside region at slot B3",
+          "elapsed_sec": 204.9897714280005,
+          "ordinal": 5,
+          "sequence": 2,
+          "success": true,
+          "zone": "B"
+        }
+      ],
+      "path_matrix": {
+        "file": "verification/path_matrix_world2_slots15_release_v2_20260927/static_path_matrix.json",
+        "reachable_edges": 503,
+        "source_hash": "970c1c6bcdb2dee77091e5e023dc345f9e27c41cbda8550ee509cdd44abbaef1"
+      },
+      "retry_count": 0,
+      "route_time_correction": {
+        "observation_count": 5,
+        "runtime_scale": 0.7696
+      },
+      "state": "TASK_SUCCEEDED"
+    },
+    "wall_duration": 205.03689251200012,
+    "physical_placement_checks": [
+      {
+        "cube": "blue_cube_3",
+        "zone": "C",
+        "xyz": [
+          -1.935890433852851,
+          -9.664124615014234,
+          0.022270806550592555
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "blue_cube_1",
+        "zone": "C",
+        "xyz": [
+          -1.912930420618199,
+          -9.849356379175475,
+          0.023650093351934635
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_1",
+        "zone": "B",
+        "xyz": [
+          1.772869599998476,
+          -13.720024176892826,
+          0.02306545666914713
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_2",
+        "zone": "B",
+        "xyz": [
+          1.906500977948035,
+          -13.340190611759024,
+          0.023887664872587328
+        ],
+        "strict_all_corners": true
+      },
+      {
+        "cube": "red_cube_4",
+        "zone": "B",
+        "xyz": [
+          2.1078553614970255,
+          -13.228892057520017,
+          0.024276477228067736
+        ],
+        "strict_all_corners": true
+      }
+    ],
+    "execution_pass": false,
+    "strict_placement_count": 5,
+    "contacts": {
+      "messages": 198538,
+      "coverage": "direct_world_update_ticks",
+      "all_contacts": 4948216,
+      "robot_non_ground_contacts": 4,
+      "forbidden_robot_contacts": 4
+    },
+    "contact_policy": "Direct world-update contact details; ground/self excluded, gripper/link6-resource interactions permitted."
+  }
+}

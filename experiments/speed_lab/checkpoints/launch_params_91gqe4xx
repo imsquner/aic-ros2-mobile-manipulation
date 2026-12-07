@@ -1,0 +1,4 @@
+/**:
+  ros__parameters:
+    node_names: !!python/tuple
+    - collision_monitor

@@ -1,0 +1,40 @@
+{
+  "goal_file": "checkpoints/goal.json",
+  "quota_automation_id": "speed8-quota-and-progress-guard",
+  "original_commit": "c7825cacc632a00eeb2a1c383dd11762cd67687f",
+  "lab_commit": "1728c9659a86deac6f09bd86f7d2f9de1a74b822",
+  "protected_files_verified": 20,
+  "stage": "fresh_domain_ready_preflight",
+  "failed_cases_retained": [
+    "stamped_original_1.5.json",
+    "speed1_smoke.json",
+    "accel6_validated_start_1.5_1.json",
+    "speed8_screen_8_1.json",
+    "accel6_stamped_hold_6_1.json",
+    "ladder_original_2.json",
+    "gentle6_6_1.json",
+    "accel6_validated_start_1_1.json",
+    "accel6_validated_start_3_1.json",
+    "speed1_smoke_recomputed.json",
+    "accel6_validated_start_2_1.json",
+    "stamped_original_2.json",
+    "ladder_original_1.5.json",
+    "accel6_screen_1_1.json",
+    "stamped_original_1.json",
+    "ladder_original_3.json",
+    "accel6_validated_start_4_1.json",
+    "accel6_stamped_hold_4_1.json",
+    "steering_diag_2.json"
+  ],
+  "current_processes": "checkpoints/launcher.pid",
+  "pending": [
+    "8m/s intermediate acceleration",
+    "repeat passed speed with contact monitor",
+    "Nav2 and fixed task comparison"
+  ],
+  "not_claimed": [
+    "8m/s achievement",
+    "competition best speed",
+    "full-task completion"
+  ]
+}

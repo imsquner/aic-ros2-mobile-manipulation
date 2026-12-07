@@ -11,9 +11,12 @@
 </p>
 
 <p align="center">
+  <a href="#仓库结构">仓库结构</a> ·
   <a href="#完整案例">完整案例</a> ·
   <a href="#比赛要求对照">比赛要求对照</a> ·
   <a href="#快速开始">快速开始</a> ·
+  <a href="#资料与源码索引">技术文档与索引</a> ·
+  <a href="#速度优化实验">速度实验</a> ·
   <a href="#参赛复盘">参赛复盘</a>
 </p>
 
@@ -26,6 +29,26 @@
 **5/5 件**通过严格区域内核验（同一轮）　·　**158.790 秒**单轮执行阶段耗时　·　**28/32 轮**有效任务完成（四批测试）
 
 > 我们公开省赛项目的源码、系统设计和测试记录，供技术交流和复现参考，严禁直接抄袭。 [公开范围与交付记录](#参赛复盘)
+
+---
+
+## 仓库结构
+
+本仓库集中归档了第八届 AIC 大模型技术创新赛省赛正式源码、五章技术文档终稿、赛题官方规则、Plan O 批量实验记录及赛后速度优化实验（已剔除仿真镜像、虚拟机、演示视频、运行日志及本地私钥）。
+
+```text
+aic-ros2-mobile-manipulation/
+├── src/                          # 省赛正式版 ROS 2 Humble 源码（与 2026-10-17 Plan O 实测基线一致）
+├── docs/
+│   ├── technical_document/       # 五章省赛技术文档终稿（PDF / DOCX / LaTeX 源码包及 SHA-256 校验）
+│   ├── competition_rules/        # 2026 第八届 AIC 大模型技术创新赛官方规则、实验指导书、出题说明与培训材料
+│   ├── plan_o_20261017/          # 省赛前 Plan O 批量避障与任务完成率实验记录
+│   └── assets/readme/            # README 展示截图与系统架构图
+├── experiments/
+│   └── speed_lab/                # 赛后速度梯度优化实验（codex/speed8：探针脚本、检查点数据与 src_speed8.patch）
+├── verification/                 # world2 静态路径矩阵与核验基线
+└── TMSCQtest_x86_x64.bin         # 历史版赛方出题程序
+```
 
 ---
 
@@ -91,7 +114,7 @@ Nav2 把机器人送到取货附近。近场对接调整朝向与速度，RGB-D 
 5. **动态避障（10 分）**　要求完成对移动物体的避障。场景设置两处往复移动障碍，主统计组名义峰值速度分别为 **0.400 m/s** 和 **0.094 m/s**，完成 **28/32** 个有效轮。逐轮接触和碰撞情况缺少统计。
 6. **状态反馈（10 分）**　要求显示路径、任务进度、抓取状态和每轮完成情况。Foxglove 汇集路径和任务状态，结合诊断视图展示抓取、释放和核验阶段。证据见[任务面板](#从题目到有序计划)。
 7. **场景复杂度（10 分）**　要求场景增加作业难度。`world2` 使用同色多货物、隔墙、多槽位放置区和往复移动障碍。证据见首屏场景和[放置区布局](#选择槽位并核验落点)。
-8. **技术文档（20 分）**　要求说明算法设计、创新性与完成逻辑。省赛已归档五章技术文档，覆盖项目概述、功能设计、系统集成、测试验证及总结。交付时间见[参赛复盘](#参赛复盘)。
+8. **技术文档（20 分）**　要求说明算法设计、创新性与完成逻辑。省赛已归档五章技术文档，覆盖项目概述、功能设计、系统集成、测试验证及总结，见 [技术文档 PDF](docs/technical_document/provincial_technical_document.pdf) · [DOCX](docs/technical_document/provincial_technical_document.docx) · [LaTeX 源码包](docs/technical_document/latex_source.zip)。交付时间见[参赛复盘](#参赛复盘)。
 
 ![RViz 中的局部路径与导航状态](docs/assets/readme/rviz-navigation.png)
 
@@ -136,11 +159,24 @@ python3 start_competition.py --world world2 --dry-run
 
 ---
 
-## 源码索引
+## 速度优化实验
 
+省赛结束后在独立分支 `codex/speed8` 开展了底盘高速极限与成对任务吞吐对比实验（[速度实验详情](experiments/speed_lab/README.md)）：
+
+- **6 m/s（Damped6）**：连续 3 次验证通过，真实峰值速度 **6.117–6.127 m/s**，持续高速保持 **1.176–1.366 s**，制动距离 **3.062–4.242 m**，零禁区碰撞。
+- **8 m/s**：在约 `5–6.644 m/s` 时出现航向发散与物理失稳（未通过，失败记录完整保留）。
+- 相对主线 `src/` 的增量代码以补丁形式保存在 [src_speed8.patch](experiments/speed_lab/src_speed8.patch)，保持省赛正式基线不被改动。
+
+---
+
+## 资料与源码索引
+
+- **技术文档终稿**　[PDF 终稿](docs/technical_document/provincial_technical_document.pdf) · [Word 终稿](docs/technical_document/provincial_technical_document.docx) · [LaTeX 源码包](docs/technical_document/latex_source.zip) · [SHA-256 校验](docs/technical_document/sha256.json)
+- **赛题与官方资料**　[比赛规则、实验指导书、出题说明与培训材料](docs/competition_rules/)
+- **实验与验证记录**　[Plan O 批量避障与测试记录](docs/plan_o_20261017/) · [SpeedLab 速度优化实验](experiments/speed_lab/README.md) · [路径矩阵](verification/)
 - **启动与场景**　[统一启动入口](src/yzbot/start_competition.py) · [场景和节点接线](src/yzbot/aic_bringup/)
 - **题目与计划**　[题目读取、解析与输入校验](src/yzbot/aic_task/aic_task/task_input/)
-- **调度与执行**　[货物、路线和槽位决策](src/yzbot/aic_task/aic_task/planning/) · [任务编排与单件结果](src/yzbot/aic_task/aic_task/orchestration/) · [路径矩阵](verification/)
+- **调度与执行**　[货物、路线和槽位决策](src/yzbot/aic_task/aic_task/planning/) · [任务编排与单件结果](src/yzbot/aic_task/aic_task/orchestration/)
 - **导航与抓取**　[Nav2 配置](src/yzbot/bot_navigation/) · [视觉检测和抓取](src/yzbot/aic_perception/)
 - **许可证**　[核心源码 Apache-2.0](src/yzbot/LICENSE) · [IFRA LinkAttacher 许可证](src/yzbot/IFRA_LinkAttacher/LICENSE.md)
 

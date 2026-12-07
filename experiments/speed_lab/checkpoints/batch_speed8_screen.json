@@ -1,0 +1,21 @@
+{
+  "8_1": {
+    "target": 8.0,
+    "acceptance": "FAIL",
+    "kind": "straight_chassis_only",
+    "peak_actual_mps": 67.23652679051862,
+    "sustained_seconds": 6.528999999999996,
+    "samples": 338,
+    "reason": "braking_space_guard",
+    "stopped": false,
+    "stop_distance": -65.36714538001286,
+    "end_x": -73.68833552574546,
+    "sim_duration": 21.600000000000023,
+    "wall_duration": 22.075275083999713,
+    "decel_bound": 5.0,
+    "max_height_m": 106.57104510281391,
+    "max_lateral_error_m": 452.645591314673,
+    "safety_envelope_pass": false,
+    "sample_source": "/get_entity_state response pose and Header.stamp"
+  }
+}

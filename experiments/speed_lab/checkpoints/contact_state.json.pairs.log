@@ -1,0 +1,7 @@
+82809 803.858 six_arm::left_wheel_link::left_wheel_link_collision | blue_cube_4::link::collision
+82809 1326.49 six_arm::gripper_finger_link1::gripper_finger_link1_collision | officeroom::Wall_81::Wall_81_Collision
+82809 1326.77 six_arm::right_wheel_link::right_wheel_link_collision | officeroom::Wall_81::Wall_81_Collision
+82809 1337.63 six_arm::base_footprint::base_footprint_fixed_joint_lump__base_link_collision | officeroom::Wall_81::Wall_81_Collision
+82809 2043.4 six_arm::left_wheel_link::left_wheel_link_collision | blue_cube_1::link::collision
+89932 426.113 six_arm::left_wheel_link::left_wheel_link_collision | red_cube_3::link::collision
+89932 1448.11 six_arm::left_wheel_link::left_wheel_link_collision | moving_box_1::link::collision

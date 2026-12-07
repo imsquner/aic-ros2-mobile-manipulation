@@ -1,0 +1,13 @@
+# Work flow
+
+2026-10-25: Goal approved and active. Created isolated desktop source from c7825cacc632a00eeb2a1c383dd11762cd67687f. Private config excluded; full src and frozen assets exported from Git. VM existing HEAD c0c7467 with dirty frozen matrix preserved. No running ROS stack found.
+
+2026-10-25: Runtime compatibility tests RED then GREEN. Initial dry-run correctly reports missing install before first build. AIC_SLOT_BOUNDARY_CHECK=0 preserves existing outside-slot warning and physical strict-placement checks; no point/matrix changes.
+
+2026-10-25: Fresh ROS domain73 reached full READY. 8m/s accel3.2 attempt FAILED at actual peak6.644m/s due lateral departure, no certified high-speed hold. Attitude emergency paused physics; native observer saw3513 contact messages and zero robot/non-ground contacts during this attempt. Preserve zero contact separately from loss of control. Gentle6 accel2 passed once; repeat/certification pending. Moving to baseline full-task smoke; no 8m/s or competition-best claim.
+
+2026-10-25 18:02 quota checkpoint: baseline10 safe8 strict49/50 median170.338s; candidate2 safe7 strict47/50 median170.346s rejected. Damped6 three PASS (truth peaks6.117-6.127m/s, sustained1.176-1.366s, stop3.062-4.242m, zero forbidden contact). 8 remains FAIL. Candidate16 completed case0-5; case6 quota-interrupted retained, case6-9 pending. CANCELLED confirmed and all simulation processes stopped. Goal active, not complete. Raw evidence copied from VM with matching SHA256. See checkpoints/quota_resume.json. Exact reset+60 create rejected; suggested card is not confirmed active. Original Source src/verification clean. All exported protected YAML/map/CSV/SDF hashes still match original_manifest; local Git CSV diffs are line-ending-only. No keys/API charges/frozen-coordinate/physical-model edits.
+
+2026-10-25 18:04:18: same quota blocker reverified across three goal turns (remaining9%,6%,5%). Goal now blocked per repeated-blocker audit; not complete or user-paused. Await actual account quota recovery before resumption. Checkpoint pending IDs6-9 unchanged; processes previously verified stopped.
+
+2026-10-25 22:38 Asia/Shanghai status audit: real quota remaining88%. SSH192.168.174.128 timed out then connection closed; no vmware-vmx/vmplayer/VMware GUI process found (VMware background services only). Remote continuation result and process state UNKNOWN, not assumed failed/completed. Local last durable candidate16 checkpoint remains6 cases (safe3, strict26/30). Local19:40 resumed state is stale and is not live-run evidence. Original Source src/verification clean. Next restore VM connectivity then inspect remote checkpoints before any retry; do not rerun completed results.

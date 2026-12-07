@@ -1,0 +1,21 @@
+{
+  "6_1": {
+    "target": 6.0,
+    "acceptance": "PASS",
+    "kind": "straight_chassis_only",
+    "peak_actual_mps": 6.123767356487612,
+    "sustained_seconds": 1.183999999999969,
+    "samples": 113,
+    "reason": "target_hold_completed",
+    "stopped": true,
+    "stop_distance": 3.367419655990422,
+    "end_x": 6.254024176501745,
+    "sim_duration": 5.600000000000023,
+    "wall_duration": 5.634160448000102,
+    "decel_bound": 3.0,
+    "max_height_m": -0.0016748885704442051,
+    "max_lateral_error_m": 0.16341777998685697,
+    "safety_envelope_pass": true,
+    "sample_source": "/get_entity_state response pose and Header.stamp"
+  }
+}

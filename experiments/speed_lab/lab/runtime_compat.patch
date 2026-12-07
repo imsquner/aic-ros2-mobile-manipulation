@@ -1,0 +1,155 @@
+diff --git a/src/yzbot/aic_task/aic_task/placement/zone_slots/geometry.py b/src/yzbot/aic_task/aic_task/placement/zone_slots/geometry.py
+index 793e25f..b99dc8b 100755
+--- a/src/yzbot/aic_task/aic_task/placement/zone_slots/geometry.py
++++ b/src/yzbot/aic_task/aic_task/placement/zone_slots/geometry.py
+@@ -2,6 +2,8 @@
+ 
+ from __future__ import annotations
+ import math
++import os
++import sys
+ from dataclasses import dataclass
+ from enum import Enum
+ from typing import Any, Callable, Iterable, Mapping, Sequence
+@@ -109,6 +111,22 @@ def minimum_drop_obstacle_distance(
+         distances.append(straight_line_length(drop_xy, obstacle_xy))
+     return min(distances) if distances else None
+ 
++def _slot_boundary_override() -> bool:
++    """Return True when the boss explicitly accepts drops outside the strict region.
++
++    2026-10-16 老板指示：只移动区域坐标、槽位几何绝对不动。区域（1.0 x 0.5 m）中心
++    移动后，槽位 drop 必然落到严格边界外。默认仍然拦截（fail-closed）；只有显式设置
++    `AIC_SLOT_BOUNDARY_CHECK=0/off/false/no` 才跳过这一条，并打印一次 WARNING 便于溯源。
++    其余全部几何校验（release 0.40 m、朝向、exit 端点、间距、槽数）一律不变。
++    """
++    return str(os.environ.get("AIC_SLOT_BOUNDARY_CHECK", "")).strip().lower() in {
++        "0", "off", "false", "no",
++    }
++
++
++_SLOT_BOUNDARY_WARNED = False
++
++
+ def validate_placement_slots(points: Mapping[str, Any]) -> None:
+     """Validate configured slot count, geometry, order, and region inclusion."""
+     points_data = _mapping(points, "points")
+@@ -166,7 +184,19 @@ def validate_placement_slots(points: Mapping[str, Any]) -> None:
+                 raise PlacementSlotError(f"{prefix} nominal exit endpoint disagrees with release yaw")
+             zone_point = Point2D(slot.drop.x, slot.drop.y)
+             if not point_inside_region(zone, zone_point):
+-                raise PlacementSlotError(f"{prefix} drop is outside the strict zone boundary")
++                if not _slot_boundary_override():
++                    raise PlacementSlotError(
++                        f"{prefix} drop is outside the strict zone boundary "
++                        "(set AIC_SLOT_BOUNDARY_CHECK=0 to accept)")
++                global _SLOT_BOUNDARY_WARNED
++                if not _SLOT_BOUNDARY_WARNED:
++                    _SLOT_BOUNDARY_WARNED = True
++                    print(
++                        "WARNING: AIC_SLOT_BOUNDARY_CHECK=off - accepting placement slots whose "
++                        f"drop lies outside the strict zone boundary (first: {prefix}). "
++                        "Zone position and slot geometry are intentionally decoupled.",
++                        file=sys.stderr,
++                    )
+ 
+         nearest_slot_distance = minimum_drop_spacing(slots)
+         if nearest_slot_distance is not None and nearest_slot_distance <= _DISTINCT_POINT_EPSILON_M:
+diff --git a/src/yzbot/aic_task/aic_task/scene/manager.py b/src/yzbot/aic_task/aic_task/scene/manager.py
+index df6b616..01cc37f 100755
+--- a/src/yzbot/aic_task/aic_task/scene/manager.py
++++ b/src/yzbot/aic_task/aic_task/scene/manager.py
+@@ -48,12 +48,14 @@ class SceneConfig:
+     matrix_source_hash: str | None
+     matrix_route_policy_version: str | None
+     points_sha256: str | None
++    obstacles_file: Path | None = None
+ 
+     def asset_hashes(self) -> dict[str, str | None]:
+         assets = {
+             "scene": self.scene_file,
+             "points": self.points_file,
+             "entities": self.entities_file,
++            "obstacles": self.obstacles_file,
+             "world": self.world_file,
+             "map": self.map_file,
+             "matrix": self.matrix_file,
+@@ -124,6 +126,12 @@ def load_scene(selection: str, scenes_root: Path, workspace: Path) -> SceneConfi
+     prefix = manifest.get("service_prefix")
+     if prefix not in ("", "/gazebo"):
+         raise SceneError(f"unsupported service_prefix: {prefix!r}")
++    # 2026-10-23：动态障碍已从 points.yaml 迁到独立 obstacles.yaml（0fcd696），
++    # 这里把迁移后的文件一并解析进 SceneConfig；旧场景没声明则保持 None，回退读 points。
++    obstacles = (
++        _relative(scene_dir, manifest.get("obstacles"), "obstacles")
++        if manifest.get("obstacles") is not None else None
++    )
+     scene = SceneConfig(
+         scene_id=scene_id,
+         selection_source=source,
+@@ -142,6 +150,7 @@ def load_scene(selection: str, scenes_root: Path, workspace: Path) -> SceneConfi
+         matrix_source_hash=manifest.get("matrix_source_hash"),
+         matrix_route_policy_version=manifest.get("matrix_route_policy_version"),
+         points_sha256=manifest.get("points_sha256"),
++        obstacles_file=obstacles,
+     )
+     validate_scene(scene)
+     return scene
+@@ -306,12 +315,21 @@ def validate_scene(
+             for axis in axes:
+                 _numeric(zone[section].get(axis), f"zone_{name}.{section}.{axis}")
+     expected_ids = set(ids) | {f"zone_{name.lower()}" for name in zones}
+-    point_obstacles = {
+-        obstacle.get("name") for obstacle in points.get("dynamic_obstacles", [])
++    # 2026-10-23：动态障碍的几何/运动已迁到 obstacles.yaml，名字校验必须跟着迁移，
++    # 否则 world2 在 points 里找不到名字而永久加载失败。旧场景仍回退读 points。
++    if scene.obstacles_file is not None:
++        declared = _yaml(scene.obstacles_file).get("dynamic_obstacles", [])
++        source_label = "obstacles"
++    else:
++        declared = points.get("dynamic_obstacles", [])
++        source_label = "points"
++    declared_names = {
++        obstacle.get("name") for obstacle in declared
+         if isinstance(obstacle, dict)
+     }
+-    if not set(scene.dynamic_obstacles).issubset(point_obstacles):
+-        raise SceneError(f"dynamic obstacle names differ from points in {scene.scene_id}")
++    if not set(scene.dynamic_obstacles).issubset(declared_names):
++        raise SceneError(
++            f"dynamic obstacle names differ from {source_label} in {scene.scene_id}")
+     if scene.entities_source == "external_yaml":
+         if entities is None:
+             entities = _yaml(scene.entities_file)
+diff --git a/src/yzbot/start_competition.py b/src/yzbot/start_competition.py
+index e1fb9d8..74a5c11 100755
+--- a/src/yzbot/start_competition.py
++++ b/src/yzbot/start_competition.py
+@@ -970,7 +970,13 @@ class CompetitionLauncher:
+         result = self._run_ros(['service', 'call', '/competition/start_dynamic_obstacles',
+                                 'std_srvs/srv/Trigger', '{}'], timeout=10.0)
+         if result.returncode != 0 or 'success=True' not in result.stdout:
+-            raise RuntimeError('dynamic obstacle motion enable was not confirmed')
++            # 2026-10-23：as-run 还原后的节点不再提供该 enable 服务（运动在节点启动时即生效），
++            # 服务缺失不再直接判死；真正的验收是 _wait_dynamic_obstacles_ready 里
++            # 对两个 moving_box 位移 >= 0.05 m 的实测。
++            self.log('[dynamic_obstacles] enable service unavailable or refused; '
++                     'falling back to measured motion verification')
++            return
++        self.log('[dynamic_obstacles] enable service confirmed')
+ 
+     def _wait_dynamic_obstacles_configured(self):
+         self._wait_process_alive('dynamic_obstacles', 2.0)
+@@ -978,7 +984,11 @@ class CompetitionLauncher:
+         deadline = time.monotonic() + 10.0
+         while time.monotonic() < deadline:
+             self._assert_process_alive('dynamic_obstacles')
+-            if 'configured; awaiting READY' in self._read_log_tail('dynamic_obstacles'):
++            tail = self._read_log_tail('dynamic_obstacles')
++            # 2026-10-23：b96784f 的 as-run 还原把节点侧的 'configured; awaiting READY'
++            # 换成了 'Dynamic obstacle controller started'；两种就绪口吻都接受。
++            if ('configured; awaiting READY' in tail
++                    or 'Dynamic obstacle controller started' in tail):
+                 for name in self.dynamic_obstacle_names:
+                     self._get_entity_xy(name)
+                 return True

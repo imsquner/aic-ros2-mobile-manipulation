@@ -1,0 +1,34 @@
+{
+  "4_1": {
+    "target": 4.0,
+    "acceptance": "PASS",
+    "kind": "straight_chassis_only",
+    "peak_actual_mps": 4.0830011732217715,
+    "sustained_seconds": 1.1789999999999736,
+    "samples": 71,
+    "reason": "target_hold_completed",
+    "stopped": true,
+    "stop_distance": 2.1995503681571806,
+    "end_x": -3.5991181953231113,
+    "sim_duration": 3.6000000000000227,
+    "wall_duration": 3.5595379850001336,
+    "decel_bound": 3.0,
+    "sample_source": "/get_entity_state response pose and Header.stamp"
+  },
+  "6_1": {
+    "target": 6.0,
+    "acceptance": "FAIL",
+    "kind": "straight_chassis_only",
+    "peak_actual_mps": 4.965998709272293,
+    "sustained_seconds": 0.0,
+    "samples": 55,
+    "reason": "braking_space_guard",
+    "stopped": true,
+    "stop_distance": 0.4584556430477349,
+    "end_x": -8.900013103618141,
+    "sim_duration": 2.7000000000000455,
+    "wall_duration": 2.734506879000037,
+    "decel_bound": 3.0,
+    "sample_source": "/get_entity_state response pose and Header.stamp"
+  }
+}

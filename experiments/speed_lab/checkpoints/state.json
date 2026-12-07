@@ -1,0 +1,9 @@
+{
+  "stage": "candidate16_resumed",
+  "source_commit": "919bee50f3dffb539f9a3bdcebc0700fdf69e327",
+  "drive_accel_ceiling": "2",
+  "record": "/home/ros/\u684c\u9762/AIC_Competition_Work/run_records/20261025_193531_919bee50_candidate16_resume",
+  "processes": "launcher.pid and task_batch.pid; domain78; heartbeat supervised",
+  "updated": "2026-10-25T19:40:45.114753",
+  "next": "finish pending case6-9, retain completed0-5"
+}

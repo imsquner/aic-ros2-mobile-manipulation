@@ -1,0 +1,9 @@
+/**:
+  ros__parameters:
+    allow_trajectory_execution: true
+    publish_geometry_updates: true
+    publish_planning_scene: true
+    publish_robot_description_semantic: true
+    publish_state_updates: true
+    publish_transforms_updates: true
+    use_sim_time: true

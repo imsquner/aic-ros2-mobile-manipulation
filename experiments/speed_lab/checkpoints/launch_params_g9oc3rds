@@ -1,0 +1,3 @@
+/**:
+  ros__parameters:
+    config_path: src/yzbot/aic_task/config/scenes/world2/entities.yaml

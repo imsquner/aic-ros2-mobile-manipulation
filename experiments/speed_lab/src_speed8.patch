@@ -1,0 +1,291 @@
+diff --git a/src/yzbot/aic_task/aic_task/placement/zone_slots/geometry.py b/src/yzbot/aic_task/aic_task/placement/zone_slots/geometry.py
+index 793e25f..b99dc8b 100644
+--- a/src/yzbot/aic_task/aic_task/placement/zone_slots/geometry.py
++++ b/src/yzbot/aic_task/aic_task/placement/zone_slots/geometry.py
+@@ -2,6 +2,8 @@
+ 
+ from __future__ import annotations
+ import math
++import os
++import sys
+ from dataclasses import dataclass
+ from enum import Enum
+ from typing import Any, Callable, Iterable, Mapping, Sequence
+@@ -109,6 +111,22 @@ def minimum_drop_obstacle_distance(
+         distances.append(straight_line_length(drop_xy, obstacle_xy))
+     return min(distances) if distances else None
+ 
++def _slot_boundary_override() -> bool:
++    """Return True when the boss explicitly accepts drops outside the strict region.
++
++    2026-10-16 老板指示：只移动区域坐标、槽位几何绝对不动。区域（1.0 x 0.5 m）中心
++    移动后，槽位 drop 必然落到严格边界外。默认仍然拦截（fail-closed）；只有显式设置
++    `AIC_SLOT_BOUNDARY_CHECK=0/off/false/no` 才跳过这一条，并打印一次 WARNING 便于溯源。
++    其余全部几何校验（release 0.40 m、朝向、exit 端点、间距、槽数）一律不变。
++    """
++    return str(os.environ.get("AIC_SLOT_BOUNDARY_CHECK", "")).strip().lower() in {
++        "0", "off", "false", "no",
++    }
++
++
++_SLOT_BOUNDARY_WARNED = False
++
++
+ def validate_placement_slots(points: Mapping[str, Any]) -> None:
+     """Validate configured slot count, geometry, order, and region inclusion."""
+     points_data = _mapping(points, "points")
+@@ -166,7 +184,19 @@ def validate_placement_slots(points: Mapping[str, Any]) -> None:
+                 raise PlacementSlotError(f"{prefix} nominal exit endpoint disagrees with release yaw")
+             zone_point = Point2D(slot.drop.x, slot.drop.y)
+             if not point_inside_region(zone, zone_point):
+-                raise PlacementSlotError(f"{prefix} drop is outside the strict zone boundary")
++                if not _slot_boundary_override():
++                    raise PlacementSlotError(
++                        f"{prefix} drop is outside the strict zone boundary "
++                        "(set AIC_SLOT_BOUNDARY_CHECK=0 to accept)")
++                global _SLOT_BOUNDARY_WARNED
++                if not _SLOT_BOUNDARY_WARNED:
++                    _SLOT_BOUNDARY_WARNED = True
++                    print(
++                        "WARNING: AIC_SLOT_BOUNDARY_CHECK=off - accepting placement slots whose "
++                        f"drop lies outside the strict zone boundary (first: {prefix}). "
++                        "Zone position and slot geometry are intentionally decoupled.",
++                        file=sys.stderr,
++                    )
+ 
+         nearest_slot_distance = minimum_drop_spacing(slots)
+         if nearest_slot_distance is not None and nearest_slot_distance <= _DISTINCT_POINT_EPSILON_M:
+diff --git a/src/yzbot/aic_task/aic_task/scene/manager.py b/src/yzbot/aic_task/aic_task/scene/manager.py
+index df6b616..01cc37f 100644
+--- a/src/yzbot/aic_task/aic_task/scene/manager.py
++++ b/src/yzbot/aic_task/aic_task/scene/manager.py
+@@ -48,12 +48,14 @@ class SceneConfig:
+     matrix_source_hash: str | None
+     matrix_route_policy_version: str | None
+     points_sha256: str | None
++    obstacles_file: Path | None = None
+ 
+     def asset_hashes(self) -> dict[str, str | None]:
+         assets = {
+             "scene": self.scene_file,
+             "points": self.points_file,
+             "entities": self.entities_file,
++            "obstacles": self.obstacles_file,
+             "world": self.world_file,
+             "map": self.map_file,
+             "matrix": self.matrix_file,
+@@ -124,6 +126,12 @@ def load_scene(selection: str, scenes_root: Path, workspace: Path) -> SceneConfi
+     prefix = manifest.get("service_prefix")
+     if prefix not in ("", "/gazebo"):
+         raise SceneError(f"unsupported service_prefix: {prefix!r}")
++    # 2026-10-23：动态障碍已从 points.yaml 迁到独立 obstacles.yaml（0fcd696），
++    # 这里把迁移后的文件一并解析进 SceneConfig；旧场景没声明则保持 None，回退读 points。
++    obstacles = (
++        _relative(scene_dir, manifest.get("obstacles"), "obstacles")
++        if manifest.get("obstacles") is not None else None
++    )
+     scene = SceneConfig(
+         scene_id=scene_id,
+         selection_source=source,
+@@ -142,6 +150,7 @@ def load_scene(selection: str, scenes_root: Path, workspace: Path) -> SceneConfi
+         matrix_source_hash=manifest.get("matrix_source_hash"),
+         matrix_route_policy_version=manifest.get("matrix_route_policy_version"),
+         points_sha256=manifest.get("points_sha256"),
++        obstacles_file=obstacles,
+     )
+     validate_scene(scene)
+     return scene
+@@ -306,12 +315,21 @@ def validate_scene(
+             for axis in axes:
+                 _numeric(zone[section].get(axis), f"zone_{name}.{section}.{axis}")
+     expected_ids = set(ids) | {f"zone_{name.lower()}" for name in zones}
+-    point_obstacles = {
+-        obstacle.get("name") for obstacle in points.get("dynamic_obstacles", [])
++    # 2026-10-23：动态障碍的几何/运动已迁到 obstacles.yaml，名字校验必须跟着迁移，
++    # 否则 world2 在 points 里找不到名字而永久加载失败。旧场景仍回退读 points。
++    if scene.obstacles_file is not None:
++        declared = _yaml(scene.obstacles_file).get("dynamic_obstacles", [])
++        source_label = "obstacles"
++    else:
++        declared = points.get("dynamic_obstacles", [])
++        source_label = "points"
++    declared_names = {
++        obstacle.get("name") for obstacle in declared
+         if isinstance(obstacle, dict)
+     }
+-    if not set(scene.dynamic_obstacles).issubset(point_obstacles):
+-        raise SceneError(f"dynamic obstacle names differ from points in {scene.scene_id}")
++    if not set(scene.dynamic_obstacles).issubset(declared_names):
++        raise SceneError(
++            f"dynamic obstacle names differ from {source_label} in {scene.scene_id}")
+     if scene.entities_source == "external_yaml":
+         if entities is None:
+             entities = _yaml(scene.entities_file)
+diff --git a/src/yzbot/aic_task/aic_task/scene/reset.py b/src/yzbot/aic_task/aic_task/scene/reset.py
+index 057ac4d..2ea0d79 100644
+--- a/src/yzbot/aic_task/aic_task/scene/reset.py
++++ b/src/yzbot/aic_task/aic_task/scene/reset.py
+@@ -5,6 +5,7 @@ import time
+ 
+ from gazebo_msgs.msg import EntityState
+ from gazebo_msgs.srv import SetEntityState
++from .reset_settle import settle_reset_localization
+ 
+ 
+ class SceneResetMixin:
+@@ -82,11 +83,16 @@ class SceneResetMixin:
+             return False, detail
+         self._set_step("定位同步")
+         self._invalidate_localization_reference("scene_reset")
+-        if not self._synchronize_localization_to_gazebo((x, y, 0.0, yaw), timeout=3.0):
+-            return False, "localization synchronization failed"
+-        consistency = self._localization_consistency()
+-        if consistency is None or consistency.get("drifted"):
+-            return False, "localization verification failed"
++        # Pose resets and AMCL/TF updates cross executor epochs. Reconcile and
++        # recheck in a bounded window rather than accepting a transient snapshot
++        # or relaxing the localization error thresholds.
++        if not settle_reset_localization(
++            self._synchronize_localization_to_gazebo,
++            self._localization_consistency,
++            self._control_checkpoint,
++            (x,y,0.0,yaw),
++        ):
++            return False, "localization synchronization/verification did not settle"
+         if not self._wait_for_base_still(frame_id="odom"):
+             return False, "base did not settle after reset"
+         self._event("scene_reset", success=True, cubes_verified=len(cubes), robot_verified=True)
+diff --git a/src/yzbot/aic_task/aic_task/scene/reset_settle.py b/src/yzbot/aic_task/aic_task/scene/reset_settle.py
+new file mode 100644
+index 0000000..1424029
+--- /dev/null
++++ b/src/yzbot/aic_task/aic_task/scene/reset_settle.py
+@@ -0,0 +1,16 @@
++"""Bounded post-teleport TF reconciliation; never accept persistent drift."""
++import time
++
++
++def settle_reset_localization(sync, consistency, checkpoint, pose, *, budget=6.,
++                              clock=time.monotonic, sleep=time.sleep):
++    deadline = clock() + budget
++    while clock() < deadline:
++        checkpoint()
++        remaining = deadline - clock()
++        if sync(pose, timeout=min(1.,remaining)):
++            state = consistency()
++            if state is not None and not state.get('drifted', True):
++                return True
++        sleep(.05)
++    return False
+diff --git a/src/yzbot/mybot/launch/gazebo_world2.launch.py b/src/yzbot/mybot/launch/gazebo_world2.launch.py
+index be87614..10014b3 100644
+--- a/src/yzbot/mybot/launch/gazebo_world2.launch.py
++++ b/src/yzbot/mybot/launch/gazebo_world2.launch.py
+@@ -33,12 +33,18 @@ def generate_launch_description():
+     entities = LaunchConfiguration('entities')
+     entity_positions_path = PathJoinSubstitution([pkg_share, 'config', entities])
+     selected_entities_file = LaunchConfiguration('entities_file')
++    diagnostic_args = []
++    if os.environ.get("AIC_CONTACT_TRACE", "0") == "1":
++        trace_plugin = os.environ.get("AIC_CONTACT_PLUGIN", "")
++        if not trace_plugin or not os.path.isfile(trace_plugin):
++            raise ValueError("AIC_CONTACT_PLUGIN must name the built contact diagnostic plugin")
++        diagnostic_args = ['-s', trace_plugin]
+ 
+     # Start either the full Gazebo client or only gzserver for unattended tests.
+     start_gazebo_gui = ExecuteProcess(
+         cmd=['gazebo', '--verbose',
+              '-s', 'libgazebo_ros_init.so',
+-             '-s', 'libgazebo_ros_factory.so',
++             '-s', 'libgazebo_ros_factory.so', *diagnostic_args,
+              world_file_path],
+         output='screen',
+         cwd=controller_config_dir,
+@@ -47,7 +53,7 @@ def generate_launch_description():
+     start_gazebo_server = ExecuteProcess(
+         cmd=['gzserver', '--verbose',
+              '-s', 'libgazebo_ros_init.so',
+-             '-s', 'libgazebo_ros_factory.so',
++             '-s', 'libgazebo_ros_factory.so', *diagnostic_args,
+              world_file_path],
+         output='screen',
+         cwd=controller_config_dir,
+@@ -66,7 +72,12 @@ def generate_launch_description():
+     # 解析 xacro 并去除注释
+     with open(urdf_model_path) as urdf_file:
+         doc = xacro.parse(urdf_file)
+-    xacro.process_doc(doc, mappings={"controllers_file": "ros2_controllers.yaml"})
++    # An opt-in drive command acceleration ceiling; no mass/torque/friction edit.
++    drive_accel = float(os.environ.get("AIC_DRIVE_MAX_ACCEL", "1.0"))
++    if not 0.0 < drive_accel <= 6.0:
++        raise ValueError("AIC_DRIVE_MAX_ACCEL must be finite and in (0, 6]")
++    xacro.process_doc(doc, mappings={"controllers_file": "ros2_controllers.yaml",
++                                     "drive_accel": str(drive_accel)})
+     params = {'robot_description': remove_comments(doc.toxml())}
+ 
+     # robot_state_publisher 节点
+diff --git a/src/yzbot/mybot_description/urdf/large_base_gazebo.xacro b/src/yzbot/mybot_description/urdf/large_base_gazebo.xacro
+index b39dde6..e50b790 100644
+--- a/src/yzbot/mybot_description/urdf/large_base_gazebo.xacro
++++ b/src/yzbot/mybot_description/urdf/large_base_gazebo.xacro
+@@ -1,5 +1,7 @@
+ <?xml version="1.0"?>
+ <robot name="six_arm" xmlns:xacro="http://www.ros.org/wiki/xacro">
++    <!-- Experimental control ceiling only; default and physical properties stay unchanged. -->
++    <xacro:arg name="drive_accel" default="1.0" />
+ 
+     <xacro:include filename="$(find mybot_description)/urdf/large_base.xacro" />
+ 
+@@ -67,7 +69,7 @@
+             <wheel_separation>${base_width+wheel_length}</wheel_separation>
+             <wheel_diameter>${2*wheel_radius}</wheel_diameter>
+             <max_wheel_torque>10</max_wheel_torque>
+-            <max_wheel_acceleration>1.0</max_wheel_acceleration>
++            <max_wheel_acceleration>$(arg drive_accel)</max_wheel_acceleration>
+             <command_topic>cmd_vel_safe</command_topic>
+             <publish_odom>true</publish_odom>
+             <publish_odom_tf>true</publish_odom_tf>
+diff --git a/src/yzbot/start_competition.py b/src/yzbot/start_competition.py
+index e1fb9d8..17eb868 100644
+--- a/src/yzbot/start_competition.py
++++ b/src/yzbot/start_competition.py
+@@ -970,7 +970,13 @@ class CompetitionLauncher:
+         result = self._run_ros(['service', 'call', '/competition/start_dynamic_obstacles',
+                                 'std_srvs/srv/Trigger', '{}'], timeout=10.0)
+         if result.returncode != 0 or 'success=True' not in result.stdout:
+-            raise RuntimeError('dynamic obstacle motion enable was not confirmed')
++            # 2026-10-23：as-run 还原后的节点不再提供该 enable 服务（运动在节点启动时即生效），
++            # 服务缺失不再直接判死；真正的验收是 _wait_dynamic_obstacles_ready 里
++            # 对两个 moving_box 位移 >= 0.05 m 的实测。
++            self.log('[dynamic_obstacles] enable service unavailable or refused; '
++                     'falling back to measured motion verification')
++            return
++        self.log('[dynamic_obstacles] enable service confirmed')
+ 
+     def _wait_dynamic_obstacles_configured(self):
+         self._wait_process_alive('dynamic_obstacles', 2.0)
+@@ -978,7 +984,11 @@ class CompetitionLauncher:
+         deadline = time.monotonic() + 10.0
+         while time.monotonic() < deadline:
+             self._assert_process_alive('dynamic_obstacles')
+-            if 'configured; awaiting READY' in self._read_log_tail('dynamic_obstacles'):
++            tail = self._read_log_tail('dynamic_obstacles')
++            # 2026-10-23：b96784f 的 as-run 还原把节点侧的 'configured; awaiting READY'
++            # 换成了 'Dynamic obstacle controller started'；两种就绪口吻都接受。
++            if ('configured; awaiting READY' in tail
++                    or 'Dynamic obstacle controller started' in tail):
+                 for name in self.dynamic_obstacle_names:
+                     self._get_entity_xy(name)
+                 return True
+@@ -990,7 +1000,10 @@ class CompetitionLauncher:
+         self._wait_for_list_entries("node", ("/dynamic_obstacle_controller",), 15.0)
+         names = self.dynamic_obstacle_names
+         initial = {name: self._get_entity_xy(name) for name in names}
+-        deadline = time.monotonic() + 12.0
++        # CLI discovery/service round-trips consume most of the former 12 s
++        # window. Keep the measured displacement gate, but allow more samples
++        # across the small obstacle's 10 s period instead of accepting no motion.
++        deadline = time.monotonic() + 30.0
+         latest = initial
+         max_movement = {name: 0.0 for name in names}
+         max_position = dict(initial)

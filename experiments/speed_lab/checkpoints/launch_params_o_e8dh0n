@@ -1,0 +1,4 @@
+/**:
+  ros__parameters:
+    candidates_config: src/yzbot/aic_task/config/scenes/world2/points.yaml
+    use_sim_time: true

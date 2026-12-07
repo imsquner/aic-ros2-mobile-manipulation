@@ -1,0 +1,15 @@
+{
+  "goal": {
+    "threadId": "01a1687d-f744-7e70-ba6f-5725c59ec9d0",
+    "objective": "在用户授权的桌面隔离试验副本中，保留原仓库、省赛材料、真实密钥、world2地图/点位/冻结矩阵及机器人物理模型，核验VM和实际被测版本后逐级探索实际8 m/s速度（Gazebo位移/仿真时间达到7.6 m/s持续至少1秒，连续3次加速并受控停车，无碰撞/失控）；保留碰撞监视与近场低速抓放，允许通行控制/加减速/预测及感知范围配套调整。以相同10组任务对照基线和候选档，选出完成数不低于基线、无碰撞或载货异常且耗时改善的比赛档。若8 m/s受场地或系统约束无法通过，查明并提交最高通过速度、可复现限制证据及失败边界；保存全部失败、日志、检查点、源码commit和回退方法，结束时清理本任务进程，不自动推送或覆盖提交包。不调用付费API，先用固定任务执行链对照。",
+    "status": "active",
+    "tokensUsed": 176132,
+    "timeUsedSeconds": 2715,
+    "createdAt": 1792911572,
+    "updatedAt": 1792914287
+  },
+  "authorization": "2026-10-25: create goal, autonomous problem solving, isolated desktop copy and testing; no original source/submission edits or key copies.",
+  "quota_automation_id": "speed8-quota-and-progress-guard",
+  "remote": "/home/ros/Desktop/AIC_SpeedLab",
+  "updated": "2026-10-25"
+}
