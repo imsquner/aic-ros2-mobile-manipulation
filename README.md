@@ -69,6 +69,10 @@ aic-ros2-mobile-manipulation/
 
 ## 🏗 系统架构
 
+[![从赛题解析、路线选择到视觉抓取和落点核验的系统方法图](docs/assets/readme/aic-method.png)](docs/assets/readme/aic-method.png)
+
+*点击查看高清图。图 b–f 为原理示意，中央场景由 AI 辅助绘制，虚线为示意路径。图 g 展示[五件搬运案例](#完整案例)中每件货物的目标槽位与耗时。*
+
 ![模块之间的任务传递与执行反馈](docs/assets/readme/system-architecture.png)
 
 大模型与本地检查生成可执行计划。逐件调度用路径矩阵和分阶段估时选择货物、路线与槽位，并考虑当前选择对剩余任务的影响。Nav2、RGB-D 感知与机械臂按执行阶段交接。释放与落点核验结果回流给调度，并同步到 Foxglove。
