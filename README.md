@@ -2,6 +2,8 @@
 
 <p align="center"><strong>从随机赛题解析到自主抓取、搬运与落点核验</strong></p>
 
+[![AIC 2026 ROS 2 仓储搬运仿真示意图，点击查看完整案例](docs/assets/readme/aic-ros2.png)](#完整案例)
+
 <p align="center">
   <a href="https://docs.ros.org/en/humble/"><img src="https://img.shields.io/badge/ROS_2-Humble-22314E?style=flat" alt="ROS 2 Humble"></a>
   <a href="#完整案例"><img src="https://img.shields.io/badge/Simulation-Gazebo-C45B26?style=flat" alt="仿真环境 Gazebo"></a>
