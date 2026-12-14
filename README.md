@@ -71,6 +71,8 @@ aic-ros2-mobile-manipulation/
 
 [![从赛题解析、路线选择到视觉抓取和落点核验的系统方法图](docs/assets/readme/aic-method.png)](docs/assets/readme/aic-method.png)
 
+[查看 PDF](docs/assets/readme/aic-method.pdf)
+
 *点击查看高清图。图 b–f 为原理示意，中央场景由 AI 辅助绘制，虚线为示意路径。图 g 展示[五件搬运案例](#完整案例)中每件货物的目标槽位与耗时。*
 
 ![模块之间的任务传递与执行反馈](docs/assets/readme/system-architecture.png)
